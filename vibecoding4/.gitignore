@@ -13,3 +13,9 @@ Thumbs.db
 .DS_Store
 .vscode/
 .idea/
+
+# 교재 예제 사진 (교재 저장소 taehojo/vibecoding의 입력예제). 재배포하지 않는다.
+입력예제/
+
+# 3단계 로컬 사용자·레시피 데이터
+data/
