@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QUIZ SHOW 선생님 보고서</title>
+<style>
+  :root { --bg:#1c0d06; --panel:#4f2c1c; --inset:#2b160c; --gold:#f4c94a; --cream:#f0dfc0; --muted:#d1ad7f; --line:rgba(244,201,74,.2); --red:#c8283a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif; color:var(--cream); background:linear-gradient(180deg,#5a3520,var(--bg) 420px); line-height:1.5; }
+  main { max-width:1280px; margin:0 auto; padding:32px 20px 48px; display:flex; flex-direction:column; gap:24px; }
+  h1 { margin:0; font-family: Georgia, serif; color:var(--gold); font-size:2rem; text-align:center; }
+  h2 { margin:0 0 12px; font-size:1.15rem; color:var(--gold); }
+  .sub { margin:4px 0 0; text-align:center; color:var(--muted); }
+  .sample { padding:10px 14px; border:1px solid var(--red); background:rgba(110,11,25,.55); border-radius:8px; text-align:center; }
+  section { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:20px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:0; padding:0; list-style:none; }
+  .cards li { background:var(--inset); border:1px solid var(--line); border-radius:8px; padding:12px; text-align:center; }
+  .cards span { display:block; font-size:.85rem; color:var(--muted); }
+  .cards strong { font-family: Georgia, serif; font-size:1.5rem; color:var(--gold); }
+  .two { display:grid; grid-template-columns:1fr; gap:24px; }
+  @media (min-width:800px) { .two { grid-template-columns:1fr 1fr; } }
+  .rows { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:8px; }
+  .rows li { display:grid; grid-template-columns:7.5em 1fr 4.5em; gap:10px; align-items:center; }
+  .rows b { text-align:right; font-weight:600; }
+  .bar { display:block; height:12px; background:var(--inset); border:1px solid var(--line); border-radius:999px; overflow:hidden; }
+  .bar span { display:block; height:100%; background:linear-gradient(90deg,#e0b860,var(--gold)); }
+  .table-wrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; }
+  th, td { padding:8px 6px; border-bottom:1px solid var(--line); text-align:center; white-space:nowrap; }
+  th { color:var(--gold); font-weight:700; }
+  td.left, th.left { text-align:left; white-space:normal; }
+  td.name, th.name { text-align:left; white-space:nowrap; }
+  td.comment { min-width:15em; }
+  .students-table { font-size:.88rem; }
+  td.heat { color:#fff; font-weight:600; }
+  .grade { display:inline-block; min-width:2em; padding:1px 8px; border-radius:4px; font-weight:700; color:#1c0d06; }
+  .g-A { background:#f4c94a; } .g-B { background:#c9d77a; } .g-C { background:#d1ad7f; } .g-D { background:#e08a5a; } .g-F { background:#c8283a; color:#fff; }
+  .note { margin:10px 0 0; color:var(--muted); font-size:.9rem; }
+  footer { text-align:center; color:var(--muted); font-size:.85rem; }
+  @media print { body { background:#fff; color:#000; } section { border-color:#999; background:#fff; } h1,h2,th { color:#000; } .sample { color:#000; background:#fee; } td.heat { color:#000; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>QUIZ SHOW 선생님 보고서</h1>
+    <p class="sub">기간 2026.11.24 ~ 2026.12.06 · 생성 2026-12-08</p>
+  </header>
+  <p class="sample">샘플 데이터가 들어 있는 보고서입니다. results/sample-*.json은 실습용으로 만든 가상 기록이며 실제 학생 기록이 아닙니다.</p>
+
+  <section aria-labelledby="s-summary">
+    <h2 id="s-summary">반 전체 요약</h2>
+    <ul class="cards">
+      <li><span>학생</span><strong>8명</strong></li>
+      <li><span>플레이</span><strong>28판</strong></li>
+      <li><span>푼 문제</span><strong>734</strong></li>
+      <li><span>평균 정답률</span><strong>63.9%</strong></li>
+      <li><span>보충 필요 문제</span><strong>10개</strong></li>
+    </ul>
+  </section>
+
+  <div class="two">
+    <section aria-labelledby="s-cat">
+      <h2 id="s-cat">과목별 · 난이도별 정답률</h2>
+      <ul class="rows">
+        <li><span>한국사</span><span class="bar" aria-hidden="true"><span style="width:56.9%"></span></span><b>56.9%</b></li>
+        <li><span>과학</span><span class="bar" aria-hidden="true"><span style="width:61.1%"></span></span><b>61.1%</b></li>
+        <li><span>지리</span><span class="bar" aria-hidden="true"><span style="width:64%"></span></span><b>64%</b></li>
+        <li><span>일반상식</span><span class="bar" aria-hidden="true"><span style="width:72.7%"></span></span><b>72.7%</b></li>
+        <li><span>EASY ×1</span><span class="bar" aria-hidden="true"><span style="width:77.8%"></span></span><b>77.8%</b></li>
+        <li><span>MEDIUM ×1.5</span><span class="bar" aria-hidden="true"><span style="width:64.5%"></span></span><b>64.5%</b></li>
+        <li><span>HARD ×2</span><span class="bar" aria-hidden="true"><span style="width:44.9%"></span></span><b>44.9%</b></li>
+      </ul>
+    </section>
+    <section aria-labelledby="s-grade">
+      <h2 id="s-grade">등급 분포</h2>
+      <ul class="rows">
+        <li><span><span class="grade g-A">A</span></span><span class="bar" aria-hidden="true"><span style="width:0%"></span></span><b>0명</b></li>
+        <li><span><span class="grade g-B">B</span></span><span class="bar" aria-hidden="true"><span style="width:0%"></span></span><b>0명</b></li>
+        <li><span><span class="grade g-C">C</span></span><span class="bar" aria-hidden="true"><span style="width:100%"></span></span><b>3명</b></li>
+        <li><span><span class="grade g-D">D</span></span><span class="bar" aria-hidden="true"><span style="width:66.66666666666666%"></span></span><b>2명</b></li>
+        <li><span><span class="grade g-F">F</span></span><span class="bar" aria-hidden="true"><span style="width:100%"></span></span><b>3명</b></li>
+      </ul>
+      <p class="note">절대 평가: 평균 정답률 A 90% 이상, B 80% 이상, C 70% 이상, D 60% 이상, 그 밖은 F</p>
+    </section>
+  </div>
+
+  <section aria-labelledby="s-students">
+    <h2 id="s-students">학생별 성적</h2>
+    <div class="table-wrap"><table class="students-table">
+      <thead><tr><th>순위</th><th class="name">학생</th><th>반</th><th>판</th><th>정답률</th><th>가중 정답률</th><th>등급</th><th>전체도전 최고</th><th>카테고리별 최고</th><th>스피드퀴즈 최고</th><th>평균 응답</th><th>힌트</th><th class="left">코멘트</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td class="name">🦊 민준</td><td>샘플 3학년 1반</td><td>5</td><td>75.3% <small>(73/97)</small></td><td>71.8%</td><td><span class="grade g-C">C</span></td><td>643</td><td>157</td><td>317</td><td>5.8초</td><td>4.1%</td><td class="left comment">과학 강점(82.4%) · 지리 상대적 약점(71.4%)</td></tr>
+        <tr><td>2</td><td class="name">🎭 수아</td><td>샘플 3학년 1반</td><td>4</td><td>74.4% <small>(64/86)</small></td><td>71.3%</td><td><span class="grade g-C">C</span></td><td>630</td><td>169</td><td>296</td><td>7.5초</td><td>8.1%</td><td class="left comment">지리 강점(82.1%) · 한국사 보충 필요(57.9%)</td></tr>
+        <tr><td>3</td><td class="name">🎤 하은</td><td>샘플 3학년 1반</td><td>3</td><td>70.7% <small>(70/99)</small></td><td>68.8%</td><td><span class="grade g-C">C</span></td><td>658</td><td>149</td><td>-</td><td>7.6초</td><td>9.1%</td><td class="left comment">일반상식 강점(81.8%) · 과학 보충 필요(54.5%)</td></tr>
+        <tr><td>4</td><td class="name">🌟 서연</td><td>샘플 3학년 1반</td><td>4</td><td>66.3% <small>(57/86)</small></td><td>62.5%</td><td><span class="grade g-D">D</span></td><td>596</td><td>204</td><td>203</td><td>6.5초</td><td>5.8%</td><td class="left comment">일반상식 강점(82.8%) · 한국사 보충 필요(53.3%)</td></tr>
+        <tr><td>5</td><td class="name">🐧 예준</td><td>샘플 3학년 1반</td><td>3</td><td>61.9% <small>(52/84)</small></td><td>57.4%</td><td><span class="grade g-D">D</span></td><td>436</td><td>-</td><td>266</td><td>6.4초</td><td>26.2%</td><td class="left comment">지리 강점(75%) · 한국사 보충 필요(45%) · 힌트 사용 26.2%로 많음</td></tr>
+        <tr><td>6</td><td class="name">🐯 지호</td><td>샘플 3학년 1반</td><td>4</td><td>58.1% <small>(50/86)</small></td><td>53.6%</td><td><span class="grade g-F">F</span></td><td>518</td><td>113</td><td>151</td><td>8.2초</td><td>22.1%</td><td class="left comment">일반상식 강점(71.4%) · 과학 보충 필요(45.2%)</td></tr>
+        <tr><td>7</td><td class="name">🎩 지우</td><td>샘플 3학년 1반</td><td>2</td><td>54.7% <small>(35/64)</small></td><td>51.3%</td><td><span class="grade g-F">F</span></td><td>462</td><td>-</td><td>160</td><td>9.2초</td><td>12.5%</td><td class="left comment">과학 강점(60%) · 한국사 보충 필요(50%) · 참여 횟수 적음</td></tr>
+        <tr><td>8</td><td class="name">🐼 도윤</td><td>샘플 3학년 1반</td><td>3</td><td>51.5% <small>(68/132)</small></td><td>47.7%</td><td><span class="grade g-F">F</span></td><td>420</td><td>-</td><td>-</td><td>9.8초</td><td>37.9%</td><td class="left comment">일반상식 강점(66.7%) · 한국사 보충 필요(33.3%) · 힌트 사용 37.9%로 많음 · 시간 초과 7번</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">순위는 난이도 가중 정답률(HARD 정답을 2배로 셈) 순입니다. 정답률 = 맞힌 문제 / 푼 문제.</p>
+  </section>
+
+  <section aria-labelledby="s-heat">
+    <h2 id="s-heat">학생 × 과목 정답률</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th class="left">학생</th><th>한국사</th><th>과학</th><th>지리</th><th>일반상식</th></tr></thead>
+      <tbody>
+        <tr><td class="left">🦊 민준</td><td class="heat" style="background: hsl(33 55% 39%)">75% <small>(12/16)</small></td><td class="heat" style="background: hsl(36 55% 39.888000000000005%)">82.4% <small>(14/17)</small></td><td class="heat" style="background: hsl(31 55% 38.568%)">71.4% <small>(20/28)</small></td><td class="heat" style="background: hsl(33 55% 39%)">75% <small>(27/36)</small></td></tr>
+        <tr><td class="left">🎭 수아</td><td class="heat" style="background: hsl(24 55% 36.948%)">57.9% <small>(11/19)</small></td><td class="heat" style="background: hsl(33 55% 39.228%)">76.9% <small>(20/26)</small></td><td class="heat" style="background: hsl(36 55% 39.852000000000004%)">82.1% <small>(23/28)</small></td><td class="heat" style="background: hsl(33 55% 39.228%)">76.9% <small>(10/13)</small></td></tr>
+        <tr><td class="left">🎤 하은</td><td class="heat" style="background: hsl(34 55% 39.456%)">78.8% <small>(26/33)</small></td><td class="heat" style="background: hsl(22 55% 36.54%)">54.5% <small>(12/22)</small></td><td class="heat" style="background: hsl(27 55% 37.632%)">63.6% <small>(14/22)</small></td><td class="heat" style="background: hsl(36 55% 39.816%)">81.8% <small>(18/22)</small></td></tr>
+        <tr><td class="left">🌟 서연</td><td class="heat" style="background: hsl(22 55% 36.396%)">53.3% <small>(8/15)</small></td><td class="heat" style="background: hsl(26 55% 37.5%)">62.5% <small>(10/16)</small></td><td class="heat" style="background: hsl(24 55% 36.924%)">57.7% <small>(15/26)</small></td><td class="heat" style="background: hsl(36 55% 39.936%)">82.8% <small>(24/29)</small></td></tr>
+        <tr><td class="left">🐧 예준</td><td class="heat" style="background: hsl(18 55% 35.4%)">45% <small>(9/20)</small></td><td class="heat" style="background: hsl(25 55% 37.2%)">60% <small>(12/20)</small></td><td class="heat" style="background: hsl(33 55% 39%)">75% <small>(15/20)</small></td><td class="heat" style="background: hsl(28 55% 38.004000000000005%)">66.7% <small>(16/24)</small></td></tr>
+        <tr><td class="left">🐯 지호</td><td class="heat" style="background: hsl(28 55% 38.004000000000005%)">66.7% <small>(10/15)</small></td><td class="heat" style="background: hsl(18 55% 35.424%)">45.2% <small>(14/31)</small></td><td class="heat" style="background: hsl(26 55% 37.38%)">61.5% <small>(16/26)</small></td><td class="heat" style="background: hsl(31 55% 38.568%)">71.4% <small>(10/14)</small></td></tr>
+        <tr><td class="left">🎩 지우</td><td class="heat" style="background: hsl(20 55% 36%)">50% <small>(8/16)</small></td><td class="heat" style="background: hsl(25 55% 37.2%)">60% <small>(9/15)</small></td><td class="heat" style="background: hsl(21 55% 36.348%)">52.9% <small>(9/17)</small></td><td class="heat" style="background: hsl(23 55% 36.756%)">56.3% <small>(9/16)</small></td></tr>
+        <tr><td class="left">🐼 도윤</td><td class="heat" style="background: hsl(12 55% 33.996%)">33.3% <small>(11/33)</small></td><td class="heat" style="background: hsl(24 55% 36.912%)">57.6% <small>(19/33)</small></td><td class="heat" style="background: hsl(19 55% 35.82%)">48.5% <small>(16/33)</small></td><td class="heat" style="background: hsl(28 55% 38.004000000000005%)">66.7% <small>(22/33)</small></td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">붉을수록 정답률이 낮고, 금빛일수록 높습니다. 숫자로도 함께 표시합니다.</p>
+  </section>
+
+  <section aria-labelledby="s-weak">
+    <h2 id="s-weak">보충이 필요한 문제 (반 정답률 50% 미만)</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>id</th><th>과목</th><th>난이도</th><th class="left">질문</th><th class="left">정답</th><th>정답률</th><th>풀이 수</th></tr></thead>
+      <tbody>
+        <tr><td>s05</td><td>과학</td><td>hard</td><td class="left">혈액에서 산소를 운반하는 세포는?</td><td class="left">적혈구</td><td>17.6%</td><td>17</td></tr>
+        <tr><td>h01</td><td>한국사</td><td>hard</td><td class="left">삼국 가운데 가장 먼저 불교를 공식적으로 받아들인 나라는?</td><td class="left">고구려</td><td>28.6%</td><td>14</td></tr>
+        <tr><td>s10</td><td>과학</td><td>hard</td><td class="left">다음 중 빛의 삼원색이 아닌 것은?</td><td class="left">노랑</td><td>31.3%</td><td>16</td></tr>
+        <tr><td>g08</td><td>지리</td><td>hard</td><td class="left">1884년 국제 회의에서 경도 0°의 기준으로 정한 본초 자오선이 지나는 도시는?</td><td class="left">런던</td><td>37.5%</td><td>16</td></tr>
+        <tr><td>h05</td><td>한국사</td><td>medium</td><td class="left">조선을 세운 뒤 처음으로 도읍을 한양으로 옮긴 왕은?</td><td class="left">태조</td><td>37.5%</td><td>16</td></tr>
+        <tr><td>g10</td><td>지리</td><td>hard</td><td class="left">대륙으로 분류되는 오스트레일리아를 제외하고, 세계에서 가장 큰 섬은?</td><td class="left">그린란드</td><td>38.1%</td><td>21</td></tr>
+        <tr><td>h07</td><td>한국사</td><td>easy</td><td class="left">임진왜란 때 한산도 대첩에서 학익진으로 일본 수군을 크게 무찌른 장수는?</td><td class="left">이순신</td><td>38.5%</td><td>13</td></tr>
+        <tr><td>h02</td><td>한국사</td><td>hard</td><td class="left">백제가 멸망할 때까지 마지막 도읍으로 삼은 곳은?</td><td class="left">사비</td><td>40%</td><td>15</td></tr>
+        <tr><td>h04</td><td>한국사</td><td>medium</td><td class="left">현존하는 세계에서 가장 오래된 금속 활자본은?</td><td class="left">직지심체요절</td><td>42.9%</td><td>14</td></tr>
+        <tr><td>s08</td><td>과학</td><td>hard</td><td class="left">다음 중 소리가 전달되지 않는 곳은?</td><td class="left">진공</td><td>47.4%</td><td>19</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <footer>QUIZ SHOW 선생님 모드 · /teacher-dashboard로 생성</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,1062 @@
+{
+  "analyzedAt": "2026-12-08T05:57:56.456Z",
+  "hasSample": true,
+  "categories": [
+    {
+      "key": "history",
+      "name": "한국사"
+    },
+    {
+      "key": "science",
+      "name": "과학"
+    },
+    {
+      "key": "geography",
+      "name": "지리"
+    },
+    {
+      "key": "general",
+      "name": "일반상식"
+    }
+  ],
+  "classSummary": {
+    "students": 8,
+    "games": 28,
+    "questions": 734,
+    "rate": 63.9,
+    "byCategory": {
+      "history": 56.9,
+      "science": 61.1,
+      "geography": 64,
+      "general": 72.7
+    },
+    "byDifficulty": {
+      "easy": 77.8,
+      "medium": 64.5,
+      "hard": 44.9
+    },
+    "period": [
+      "2026-11-24T19:14:02+09:00",
+      "2026-12-06T21:22:06+09:00"
+    ]
+  },
+  "students": [
+    {
+      "id": "psample01",
+      "nickname": "민준",
+      "avatar": "🦊",
+      "group": "샘플 3학년 1반",
+      "games": 5,
+      "correct": 73,
+      "total": 97,
+      "rate": 75.3,
+      "weightedRate": 71.8,
+      "bestScore": {
+        "all": 643,
+        "category": 157,
+        "speed": 317
+      },
+      "byCategory": {
+        "history": {
+          "correct": 12,
+          "total": 16,
+          "rate": 75
+        },
+        "science": {
+          "correct": 14,
+          "total": 17,
+          "rate": 82.4
+        },
+        "geography": {
+          "correct": 20,
+          "total": 28,
+          "rate": 71.4
+        },
+        "general": {
+          "correct": 27,
+          "total": 36,
+          "rate": 75
+        }
+      },
+      "strong": "science",
+      "weak": "geography",
+      "avgSec": 5.8,
+      "hintRate": 4.1,
+      "timeouts": 0,
+      "maxCombo": 9,
+      "lastPlayed": "2026-12-05T22:41:23+09:00",
+      "topMissed": [
+        {
+          "id": "n09",
+          "times": 3
+        },
+        {
+          "id": "g07",
+          "times": 2
+        },
+        {
+          "id": "g10",
+          "times": 2
+        }
+      ]
+    },
+    {
+      "id": "psample02",
+      "nickname": "서연",
+      "avatar": "🌟",
+      "group": "샘플 3학년 1반",
+      "games": 4,
+      "correct": 57,
+      "total": 86,
+      "rate": 66.3,
+      "weightedRate": 62.5,
+      "bestScore": {
+        "all": 596,
+        "category": 204,
+        "speed": 203
+      },
+      "byCategory": {
+        "history": {
+          "correct": 8,
+          "total": 15,
+          "rate": 53.3
+        },
+        "science": {
+          "correct": 10,
+          "total": 16,
+          "rate": 62.5
+        },
+        "geography": {
+          "correct": 15,
+          "total": 26,
+          "rate": 57.7
+        },
+        "general": {
+          "correct": 24,
+          "total": 29,
+          "rate": 82.8
+        }
+      },
+      "strong": "general",
+      "weak": "history",
+      "avgSec": 6.5,
+      "hintRate": 5.8,
+      "timeouts": 0,
+      "maxCombo": 7,
+      "lastPlayed": "2026-12-02T22:34:26+09:00",
+      "topMissed": [
+        {
+          "id": "g06",
+          "times": 2
+        },
+        {
+          "id": "g08",
+          "times": 2
+        },
+        {
+          "id": "g10",
+          "times": 2
+        }
+      ]
+    },
+    {
+      "id": "psample03",
+      "nickname": "지호",
+      "avatar": "🐯",
+      "group": "샘플 3학년 1반",
+      "games": 4,
+      "correct": 50,
+      "total": 86,
+      "rate": 58.1,
+      "weightedRate": 53.6,
+      "bestScore": {
+        "all": 518,
+        "category": 113,
+        "speed": 151
+      },
+      "byCategory": {
+        "history": {
+          "correct": 10,
+          "total": 15,
+          "rate": 66.7
+        },
+        "science": {
+          "correct": 14,
+          "total": 31,
+          "rate": 45.2
+        },
+        "geography": {
+          "correct": 16,
+          "total": 26,
+          "rate": 61.5
+        },
+        "general": {
+          "correct": 10,
+          "total": 14,
+          "rate": 71.4
+        }
+      },
+      "strong": "general",
+      "weak": "science",
+      "avgSec": 8.2,
+      "hintRate": 22.1,
+      "timeouts": 0,
+      "maxCombo": 6,
+      "lastPlayed": "2026-12-05T21:44:44+09:00",
+      "topMissed": [
+        {
+          "id": "g10",
+          "times": 3
+        },
+        {
+          "id": "s03",
+          "times": 3
+        },
+        {
+          "id": "s05",
+          "times": 3
+        }
+      ]
+    },
+    {
+      "id": "psample04",
+      "nickname": "하은",
+      "avatar": "🎤",
+      "group": "샘플 3학년 1반",
+      "games": 3,
+      "correct": 70,
+      "total": 99,
+      "rate": 70.7,
+      "weightedRate": 68.8,
+      "bestScore": {
+        "all": 658,
+        "category": 149,
+        "speed": null
+      },
+      "byCategory": {
+        "history": {
+          "correct": 26,
+          "total": 33,
+          "rate": 78.8
+        },
+        "science": {
+          "correct": 12,
+          "total": 22,
+          "rate": 54.5
+        },
+        "geography": {
+          "correct": 14,
+          "total": 22,
+          "rate": 63.6
+        },
+        "general": {
+          "correct": 18,
+          "total": 22,
+          "rate": 81.8
+        }
+      },
+      "strong": "general",
+      "weak": "science",
+      "avgSec": 7.6,
+      "hintRate": 9.1,
+      "timeouts": 0,
+      "maxCombo": 11,
+      "lastPlayed": "2026-12-06T21:22:06+09:00",
+      "topMissed": [
+        {
+          "id": "g01",
+          "times": 2
+        },
+        {
+          "id": "g02",
+          "times": 2
+        },
+        {
+          "id": "h01",
+          "times": 2
+        }
+      ]
+    },
+    {
+      "id": "psample05",
+      "nickname": "도윤",
+      "avatar": "🐼",
+      "group": "샘플 3학년 1반",
+      "games": 3,
+      "correct": 68,
+      "total": 132,
+      "rate": 51.5,
+      "weightedRate": 47.7,
+      "bestScore": {
+        "all": 420,
+        "category": null,
+        "speed": null
+      },
+      "byCategory": {
+        "history": {
+          "correct": 11,
+          "total": 33,
+          "rate": 33.3
+        },
+        "science": {
+          "correct": 19,
+          "total": 33,
+          "rate": 57.6
+        },
+        "geography": {
+          "correct": 16,
+          "total": 33,
+          "rate": 48.5
+        },
+        "general": {
+          "correct": 22,
+          "total": 33,
+          "rate": 66.7
+        }
+      },
+      "strong": "general",
+      "weak": "history",
+      "avgSec": 9.8,
+      "hintRate": 37.9,
+      "timeouts": 7,
+      "maxCombo": 5,
+      "lastPlayed": "2026-11-25T20:32:30+09:00",
+      "topMissed": [
+        {
+          "id": "g07",
+          "times": 3
+        },
+        {
+          "id": "g10",
+          "times": 3
+        },
+        {
+          "id": "h01",
+          "times": 3
+        }
+      ]
+    },
+    {
+      "id": "psample06",
+      "nickname": "수아",
+      "avatar": "🎭",
+      "group": "샘플 3학년 1반",
+      "games": 4,
+      "correct": 64,
+      "total": 86,
+      "rate": 74.4,
+      "weightedRate": 71.3,
+      "bestScore": {
+        "all": 630,
+        "category": 169,
+        "speed": 296
+      },
+      "byCategory": {
+        "history": {
+          "correct": 11,
+          "total": 19,
+          "rate": 57.9
+        },
+        "science": {
+          "correct": 20,
+          "total": 26,
+          "rate": 76.9
+        },
+        "geography": {
+          "correct": 23,
+          "total": 28,
+          "rate": 82.1
+        },
+        "general": {
+          "correct": 10,
+          "total": 13,
+          "rate": 76.9
+        }
+      },
+      "strong": "geography",
+      "weak": "history",
+      "avgSec": 7.5,
+      "hintRate": 8.1,
+      "timeouts": 0,
+      "maxCombo": 9,
+      "lastPlayed": "2026-12-01T21:45:15+09:00",
+      "topMissed": [
+        {
+          "id": "h01",
+          "times": 2
+        },
+        {
+          "id": "h05",
+          "times": 2
+        },
+        {
+          "id": "s10",
+          "times": 2
+        }
+      ]
+    },
+    {
+      "id": "psample07",
+      "nickname": "예준",
+      "avatar": "🐧",
+      "group": "샘플 3학년 1반",
+      "games": 3,
+      "correct": 52,
+      "total": 84,
+      "rate": 61.9,
+      "weightedRate": 57.4,
+      "bestScore": {
+        "all": 436,
+        "category": null,
+        "speed": 266
+      },
+      "byCategory": {
+        "history": {
+          "correct": 9,
+          "total": 20,
+          "rate": 45
+        },
+        "science": {
+          "correct": 12,
+          "total": 20,
+          "rate": 60
+        },
+        "geography": {
+          "correct": 15,
+          "total": 20,
+          "rate": 75
+        },
+        "general": {
+          "correct": 16,
+          "total": 24,
+          "rate": 66.7
+        }
+      },
+      "strong": "geography",
+      "weak": "history",
+      "avgSec": 6.4,
+      "hintRate": 26.2,
+      "timeouts": 0,
+      "maxCombo": 9,
+      "lastPlayed": "2026-12-03T21:35:15+09:00",
+      "topMissed": [
+        {
+          "id": "h02",
+          "times": 2
+        },
+        {
+          "id": "h04",
+          "times": 2
+        },
+        {
+          "id": "h05",
+          "times": 2
+        }
+      ]
+    },
+    {
+      "id": "psample08",
+      "nickname": "지우",
+      "avatar": "🎩",
+      "group": "샘플 3학년 1반",
+      "games": 2,
+      "correct": 35,
+      "total": 64,
+      "rate": 54.7,
+      "weightedRate": 51.3,
+      "bestScore": {
+        "all": 462,
+        "category": null,
+        "speed": 160
+      },
+      "byCategory": {
+        "history": {
+          "correct": 8,
+          "total": 16,
+          "rate": 50
+        },
+        "science": {
+          "correct": 9,
+          "total": 15,
+          "rate": 60
+        },
+        "geography": {
+          "correct": 9,
+          "total": 17,
+          "rate": 52.9
+        },
+        "general": {
+          "correct": 9,
+          "total": 16,
+          "rate": 56.3
+        }
+      },
+      "strong": "science",
+      "weak": "history",
+      "avgSec": 9.2,
+      "hintRate": 12.5,
+      "timeouts": 0,
+      "maxCombo": 6,
+      "lastPlayed": "2026-11-29T19:15:40+09:00",
+      "topMissed": [
+        {
+          "id": "g10",
+          "times": 2
+        },
+        {
+          "id": "h03",
+          "times": 2
+        },
+        {
+          "id": "h05",
+          "times": 2
+        }
+      ]
+    }
+  ],
+  "questionStats": [
+    {
+      "id": "s05",
+      "category": "science",
+      "difficulty": "hard",
+      "question": "혈액에서 산소를 운반하는 세포는?",
+      "answer": "적혈구",
+      "plays": 17,
+      "players": 8,
+      "rate": 17.6
+    },
+    {
+      "id": "h01",
+      "category": "history",
+      "difficulty": "hard",
+      "question": "삼국 가운데 가장 먼저 불교를 공식적으로 받아들인 나라는?",
+      "answer": "고구려",
+      "plays": 14,
+      "players": 8,
+      "rate": 28.6
+    },
+    {
+      "id": "s10",
+      "category": "science",
+      "difficulty": "hard",
+      "question": "다음 중 빛의 삼원색이 아닌 것은?",
+      "answer": "노랑",
+      "plays": 16,
+      "players": 8,
+      "rate": 31.3
+    },
+    {
+      "id": "g08",
+      "category": "geography",
+      "difficulty": "hard",
+      "question": "1884년 국제 회의에서 경도 0°의 기준으로 정한 본초 자오선이 지나는 도시는?",
+      "answer": "런던",
+      "plays": 16,
+      "players": 8,
+      "rate": 37.5
+    },
+    {
+      "id": "h05",
+      "category": "history",
+      "difficulty": "medium",
+      "question": "조선을 세운 뒤 처음으로 도읍을 한양으로 옮긴 왕은?",
+      "answer": "태조",
+      "plays": 16,
+      "players": 8,
+      "rate": 37.5
+    },
+    {
+      "id": "g10",
+      "category": "geography",
+      "difficulty": "hard",
+      "question": "대륙으로 분류되는 오스트레일리아를 제외하고, 세계에서 가장 큰 섬은?",
+      "answer": "그린란드",
+      "plays": 21,
+      "players": 8,
+      "rate": 38.1
+    },
+    {
+      "id": "h07",
+      "category": "history",
+      "difficulty": "easy",
+      "question": "임진왜란 때 한산도 대첩에서 학익진으로 일본 수군을 크게 무찌른 장수는?",
+      "answer": "이순신",
+      "plays": 13,
+      "players": 8,
+      "rate": 38.5
+    },
+    {
+      "id": "h02",
+      "category": "history",
+      "difficulty": "hard",
+      "question": "백제가 멸망할 때까지 마지막 도읍으로 삼은 곳은?",
+      "answer": "사비",
+      "plays": 15,
+      "players": 8,
+      "rate": 40
+    },
+    {
+      "id": "h04",
+      "category": "history",
+      "difficulty": "medium",
+      "question": "현존하는 세계에서 가장 오래된 금속 활자본은?",
+      "answer": "직지심체요절",
+      "plays": 14,
+      "players": 8,
+      "rate": 42.9
+    },
+    {
+      "id": "s08",
+      "category": "science",
+      "difficulty": "hard",
+      "question": "다음 중 소리가 전달되지 않는 곳은?",
+      "answer": "진공",
+      "plays": 19,
+      "players": 8,
+      "rate": 47.4
+    },
+    {
+      "id": "n07",
+      "category": "general",
+      "difficulty": "hard",
+      "question": "표준 피아노의 건반은 모두 몇 개인가?",
+      "answer": "88개",
+      "plays": 18,
+      "players": 8,
+      "rate": 50
+    },
+    {
+      "id": "s06",
+      "category": "science",
+      "difficulty": "medium",
+      "question": "원소 기호 Fe가 나타내는 원소는?",
+      "answer": "철",
+      "plays": 14,
+      "players": 8,
+      "rate": 50
+    },
+    {
+      "id": "g06",
+      "category": "geography",
+      "difficulty": "hard",
+      "question": "남한에서 가장 긴 강은?",
+      "answer": "낙동강",
+      "plays": 19,
+      "players": 8,
+      "rate": 52.6
+    },
+    {
+      "id": "g11",
+      "category": "geography",
+      "difficulty": "medium",
+      "question": "이집트의 수에즈 운하가 이어 주는 두 바다는?",
+      "answer": "지중해와 홍해",
+      "plays": 18,
+      "players": 8,
+      "rate": 55.6
+    },
+    {
+      "id": "n09",
+      "category": "general",
+      "difficulty": "medium",
+      "question": "'운명'이라는 별칭으로 알려진 교향곡 제5번의 작곡가는?",
+      "answer": "베토벤",
+      "plays": 16,
+      "players": 8,
+      "rate": 56.3
+    },
+    {
+      "id": "n06",
+      "category": "general",
+      "difficulty": "hard",
+      "question": "한글 맞춤법에서 정한 기본 자모 24자 가운데 자음은 몇 개인가?",
+      "answer": "14개",
+      "plays": 19,
+      "players": 8,
+      "rate": 57.9
+    },
+    {
+      "id": "n03",
+      "category": "general",
+      "difficulty": "medium",
+      "question": "레오나르도 다빈치가 그린 작품은?",
+      "answer": "모나리자",
+      "plays": 17,
+      "players": 8,
+      "rate": 58.8
+    },
+    {
+      "id": "s03",
+      "category": "science",
+      "difficulty": "medium",
+      "question": "식물이 빛 에너지를 이용해 양분을 만드는 과정은?",
+      "answer": "광합성",
+      "plays": 16,
+      "players": 8,
+      "rate": 62.5
+    },
+    {
+      "id": "h08",
+      "category": "history",
+      "difficulty": "medium",
+      "question": "수원 화성을 쌓도록 한 조선의 왕은?",
+      "answer": "정조",
+      "plays": 17,
+      "players": 8,
+      "rate": 64.7
+    },
+    {
+      "id": "n10",
+      "category": "general",
+      "difficulty": "hard",
+      "question": "일반적인 정육면체 주사위에서 서로 마주 보는 두 면의 눈을 더하면?",
+      "answer": "7",
+      "plays": 17,
+      "players": 8,
+      "rate": 64.7
+    },
+    {
+      "id": "g07",
+      "category": "geography",
+      "difficulty": "medium",
+      "question": "다음 중 남아메리카 대륙에 있는 나라는?",
+      "answer": "아르헨티나",
+      "plays": 15,
+      "players": 8,
+      "rate": 66.7
+    },
+    {
+      "id": "h11",
+      "category": "history",
+      "difficulty": "medium",
+      "question": "1876년 조선이 일본과 맺어 부산 등 세 항구를 열기로 한 조약은?",
+      "answer": "강화도 조약",
+      "plays": 15,
+      "players": 8,
+      "rate": 66.7
+    },
+    {
+      "id": "s07",
+      "category": "science",
+      "difficulty": "medium",
+      "question": "지구가 태양 주위를 한 바퀴 도는 데 걸리는 시간은 약 얼마인가?",
+      "answer": "1년",
+      "plays": 18,
+      "players": 8,
+      "rate": 66.7
+    },
+    {
+      "id": "h10",
+      "category": "history",
+      "difficulty": "hard",
+      "question": "1919년 대한민국 임시 정부가 처음 수립된 도시는?",
+      "answer": "상하이",
+      "plays": 14,
+      "players": 8,
+      "rate": 71.4
+    },
+    {
+      "id": "h03",
+      "category": "history",
+      "difficulty": "easy",
+      "question": "918년에 고려를 세운 인물은?",
+      "answer": "왕건",
+      "plays": 15,
+      "players": 8,
+      "rate": 73.3
+    },
+    {
+      "id": "n08",
+      "category": "general",
+      "difficulty": "easy",
+      "question": "윤년의 2월은 며칠까지 있는가?",
+      "answer": "29일",
+      "plays": 15,
+      "players": 8,
+      "rate": 73.3
+    },
+    {
+      "id": "s09",
+      "category": "science",
+      "difficulty": "easy",
+      "question": "만유인력의 법칙을 정리한 과학자는?",
+      "answer": "뉴턴",
+      "plays": 15,
+      "players": 8,
+      "rate": 73.3
+    },
+    {
+      "id": "g01",
+      "category": "geography",
+      "difficulty": "easy",
+      "question": "세계에서 가장 넓은 대양은?",
+      "answer": "태평양",
+      "plays": 19,
+      "players": 8,
+      "rate": 73.7
+    },
+    {
+      "id": "g02",
+      "category": "geography",
+      "difficulty": "easy",
+      "question": "남한에서 가장 높은 산은?",
+      "answer": "한라산",
+      "plays": 19,
+      "players": 8,
+      "rate": 73.7
+    },
+    {
+      "id": "g05",
+      "category": "geography",
+      "difficulty": "medium",
+      "question": "이집트를 지나 지중해로 흘러드는 강은?",
+      "answer": "나일강",
+      "plays": 19,
+      "players": 8,
+      "rate": 73.7
+    },
+    {
+      "id": "g03",
+      "category": "geography",
+      "difficulty": "easy",
+      "question": "해발 고도(해수면 기준 높이)가 세계에서 가장 높은 산은?",
+      "answer": "에베레스트산",
+      "plays": 20,
+      "players": 8,
+      "rate": 75
+    },
+    {
+      "id": "g09",
+      "category": "geography",
+      "difficulty": "easy",
+      "question": "세계에서 면적이 가장 넓은 나라는?",
+      "answer": "러시아",
+      "plays": 17,
+      "players": 8,
+      "rate": 76.5
+    },
+    {
+      "id": "h06",
+      "category": "history",
+      "difficulty": "easy",
+      "question": "훈민정음을 반포한 조선의 왕은?",
+      "answer": "세종",
+      "plays": 17,
+      "players": 8,
+      "rate": 76.5
+    },
+    {
+      "id": "h09",
+      "category": "history",
+      "difficulty": "easy",
+      "question": "3·1 운동이 일어난 해는?",
+      "answer": "1919년",
+      "plays": 17,
+      "players": 8,
+      "rate": 76.5
+    },
+    {
+      "id": "s11",
+      "category": "science",
+      "difficulty": "medium",
+      "question": "건조한 공기의 부피 비율로 볼 때 지구 대기에서 가장 많은 기체는?",
+      "answer": "질소",
+      "plays": 17,
+      "players": 8,
+      "rate": 76.5
+    },
+    {
+      "id": "n11",
+      "category": "general",
+      "difficulty": "medium",
+      "question": "태극기 네 모서리에 그려진 4괘가 아닌 것은?",
+      "answer": "진",
+      "plays": 15,
+      "players": 8,
+      "rate": 80
+    },
+    {
+      "id": "s02",
+      "category": "science",
+      "difficulty": "easy",
+      "question": "태양계에서 가장 큰 행성은?",
+      "answer": "목성",
+      "plays": 15,
+      "players": 8,
+      "rate": 80
+    },
+    {
+      "id": "g04",
+      "category": "geography",
+      "difficulty": "medium",
+      "question": "오스트레일리아(호주)의 수도는?",
+      "answer": "캔버라",
+      "plays": 17,
+      "players": 8,
+      "rate": 82.4
+    },
+    {
+      "id": "s01",
+      "category": "science",
+      "difficulty": "easy",
+      "question": "물의 화학식은?",
+      "answer": "H₂O",
+      "plays": 17,
+      "players": 8,
+      "rate": 82.4
+    },
+    {
+      "id": "n01",
+      "category": "general",
+      "difficulty": "easy",
+      "question": "올림픽 오륜기에 그려진 고리는 몇 개인가?",
+      "answer": "5개",
+      "plays": 18,
+      "players": 8,
+      "rate": 83.3
+    },
+    {
+      "id": "n02",
+      "category": "general",
+      "difficulty": "medium",
+      "question": "북반구에서 1년 중 낮이 가장 긴 절기는?",
+      "answer": "하지",
+      "plays": 15,
+      "players": 8,
+      "rate": 86.7
+    },
+    {
+      "id": "s04",
+      "category": "science",
+      "difficulty": "easy",
+      "question": "1기압에서 순수한 물이 끓는 온도는?",
+      "answer": "100℃",
+      "plays": 16,
+      "players": 8,
+      "rate": 87.5
+    },
+    {
+      "id": "n04",
+      "category": "general",
+      "difficulty": "easy",
+      "question": "축구 경기에서 한 팀이 동시에 경기장에 내보내는 선수는 골키퍼를 포함해 몇 명인가?",
+      "answer": "11명",
+      "plays": 18,
+      "players": 8,
+      "rate": 88.9
+    },
+    {
+      "id": "n05",
+      "category": "general",
+      "difficulty": "easy",
+      "question": "『로미오와 줄리엣』을 쓴 작가는?",
+      "answer": "셰익스피어",
+      "plays": 19,
+      "players": 8,
+      "rate": 100
+    }
+  ],
+  "weakQuestions": [
+    {
+      "id": "s05",
+      "category": "science",
+      "difficulty": "hard",
+      "question": "혈액에서 산소를 운반하는 세포는?",
+      "answer": "적혈구",
+      "plays": 17,
+      "players": 8,
+      "rate": 17.6
+    },
+    {
+      "id": "h01",
+      "category": "history",
+      "difficulty": "hard",
+      "question": "삼국 가운데 가장 먼저 불교를 공식적으로 받아들인 나라는?",
+      "answer": "고구려",
+      "plays": 14,
+      "players": 8,
+      "rate": 28.6
+    },
+    {
+      "id": "s10",
+      "category": "science",
+      "difficulty": "hard",
+      "question": "다음 중 빛의 삼원색이 아닌 것은?",
+      "answer": "노랑",
+      "plays": 16,
+      "players": 8,
+      "rate": 31.3
+    },
+    {
+      "id": "g08",
+      "category": "geography",
+      "difficulty": "hard",
+      "question": "1884년 국제 회의에서 경도 0°의 기준으로 정한 본초 자오선이 지나는 도시는?",
+      "answer": "런던",
+      "plays": 16,
+      "players": 8,
+      "rate": 37.5
+    },
+    {
+      "id": "h05",
+      "category": "history",
+      "difficulty": "medium",
+      "question": "조선을 세운 뒤 처음으로 도읍을 한양으로 옮긴 왕은?",
+      "answer": "태조",
+      "plays": 16,
+      "players": 8,
+      "rate": 37.5
+    },
+    {
+      "id": "g10",
+      "category": "geography",
+      "difficulty": "hard",
+      "question": "대륙으로 분류되는 오스트레일리아를 제외하고, 세계에서 가장 큰 섬은?",
+      "answer": "그린란드",
+      "plays": 21,
+      "players": 8,
+      "rate": 38.1
+    },
+    {
+      "id": "h07",
+      "category": "history",
+      "difficulty": "easy",
+      "question": "임진왜란 때 한산도 대첩에서 학익진으로 일본 수군을 크게 무찌른 장수는?",
+      "answer": "이순신",
+      "plays": 13,
+      "players": 8,
+      "rate": 38.5
+    },
+    {
+      "id": "h02",
+      "category": "history",
+      "difficulty": "hard",
+      "question": "백제가 멸망할 때까지 마지막 도읍으로 삼은 곳은?",
+      "answer": "사비",
+      "plays": 15,
+      "players": 8,
+      "rate": 40
+    },
+    {
+      "id": "h04",
+      "category": "history",
+      "difficulty": "medium",
+      "question": "현존하는 세계에서 가장 오래된 금속 활자본은?",
+      "answer": "직지심체요절",
+      "plays": 14,
+      "players": 8,
+      "rate": 42.9
+    },
+    {
+      "id": "s08",
+      "category": "science",
+      "difficulty": "hard",
+      "question": "다음 중 소리가 전달되지 않는 곳은?",
+      "answer": "진공",
+      "plays": 19,
+      "players": 8,
+      "rate": 47.4
+    }
+  ],
+  "weakRate": 50
+}

@@ -1,0 +1,502 @@
+{
+  "rule": "절대 평가: 평균 정답률 A 90% 이상, B 80% 이상, C 70% 이상, D 60% 이상, 그 밖은 F",
+  "hasSample": true,
+  "students": [
+    {
+      "id": "psample01",
+      "nickname": "민준",
+      "avatar": "🦊",
+      "group": "샘플 3학년 1반",
+      "games": 5,
+      "correct": 73,
+      "total": 97,
+      "rate": 75.3,
+      "weightedRate": 71.8,
+      "bestScore": {
+        "all": 643,
+        "category": 157,
+        "speed": 317
+      },
+      "byCategory": {
+        "history": {
+          "correct": 12,
+          "total": 16,
+          "rate": 75
+        },
+        "science": {
+          "correct": 14,
+          "total": 17,
+          "rate": 82.4
+        },
+        "geography": {
+          "correct": 20,
+          "total": 28,
+          "rate": 71.4
+        },
+        "general": {
+          "correct": 27,
+          "total": 36,
+          "rate": 75
+        }
+      },
+      "strong": "science",
+      "weak": "geography",
+      "avgSec": 5.8,
+      "hintRate": 4.1,
+      "timeouts": 0,
+      "maxCombo": 9,
+      "lastPlayed": "2026-12-05T22:41:23+09:00",
+      "topMissed": [
+        {
+          "id": "n09",
+          "times": 3
+        },
+        {
+          "id": "g07",
+          "times": 2
+        },
+        {
+          "id": "g10",
+          "times": 2
+        }
+      ],
+      "rank": 1,
+      "grade": "C",
+      "comment": "과학 강점(82.4%) · 지리 상대적 약점(71.4%)"
+    },
+    {
+      "id": "psample06",
+      "nickname": "수아",
+      "avatar": "🎭",
+      "group": "샘플 3학년 1반",
+      "games": 4,
+      "correct": 64,
+      "total": 86,
+      "rate": 74.4,
+      "weightedRate": 71.3,
+      "bestScore": {
+        "all": 630,
+        "category": 169,
+        "speed": 296
+      },
+      "byCategory": {
+        "history": {
+          "correct": 11,
+          "total": 19,
+          "rate": 57.9
+        },
+        "science": {
+          "correct": 20,
+          "total": 26,
+          "rate": 76.9
+        },
+        "geography": {
+          "correct": 23,
+          "total": 28,
+          "rate": 82.1
+        },
+        "general": {
+          "correct": 10,
+          "total": 13,
+          "rate": 76.9
+        }
+      },
+      "strong": "geography",
+      "weak": "history",
+      "avgSec": 7.5,
+      "hintRate": 8.1,
+      "timeouts": 0,
+      "maxCombo": 9,
+      "lastPlayed": "2026-12-01T21:45:15+09:00",
+      "topMissed": [
+        {
+          "id": "h01",
+          "times": 2
+        },
+        {
+          "id": "h05",
+          "times": 2
+        },
+        {
+          "id": "s10",
+          "times": 2
+        }
+      ],
+      "rank": 2,
+      "grade": "C",
+      "comment": "지리 강점(82.1%) · 한국사 보충 필요(57.9%)"
+    },
+    {
+      "id": "psample04",
+      "nickname": "하은",
+      "avatar": "🎤",
+      "group": "샘플 3학년 1반",
+      "games": 3,
+      "correct": 70,
+      "total": 99,
+      "rate": 70.7,
+      "weightedRate": 68.8,
+      "bestScore": {
+        "all": 658,
+        "category": 149,
+        "speed": null
+      },
+      "byCategory": {
+        "history": {
+          "correct": 26,
+          "total": 33,
+          "rate": 78.8
+        },
+        "science": {
+          "correct": 12,
+          "total": 22,
+          "rate": 54.5
+        },
+        "geography": {
+          "correct": 14,
+          "total": 22,
+          "rate": 63.6
+        },
+        "general": {
+          "correct": 18,
+          "total": 22,
+          "rate": 81.8
+        }
+      },
+      "strong": "general",
+      "weak": "science",
+      "avgSec": 7.6,
+      "hintRate": 9.1,
+      "timeouts": 0,
+      "maxCombo": 11,
+      "lastPlayed": "2026-12-06T21:22:06+09:00",
+      "topMissed": [
+        {
+          "id": "g01",
+          "times": 2
+        },
+        {
+          "id": "g02",
+          "times": 2
+        },
+        {
+          "id": "h01",
+          "times": 2
+        }
+      ],
+      "rank": 3,
+      "grade": "C",
+      "comment": "일반상식 강점(81.8%) · 과학 보충 필요(54.5%)"
+    },
+    {
+      "id": "psample02",
+      "nickname": "서연",
+      "avatar": "🌟",
+      "group": "샘플 3학년 1반",
+      "games": 4,
+      "correct": 57,
+      "total": 86,
+      "rate": 66.3,
+      "weightedRate": 62.5,
+      "bestScore": {
+        "all": 596,
+        "category": 204,
+        "speed": 203
+      },
+      "byCategory": {
+        "history": {
+          "correct": 8,
+          "total": 15,
+          "rate": 53.3
+        },
+        "science": {
+          "correct": 10,
+          "total": 16,
+          "rate": 62.5
+        },
+        "geography": {
+          "correct": 15,
+          "total": 26,
+          "rate": 57.7
+        },
+        "general": {
+          "correct": 24,
+          "total": 29,
+          "rate": 82.8
+        }
+      },
+      "strong": "general",
+      "weak": "history",
+      "avgSec": 6.5,
+      "hintRate": 5.8,
+      "timeouts": 0,
+      "maxCombo": 7,
+      "lastPlayed": "2026-12-02T22:34:26+09:00",
+      "topMissed": [
+        {
+          "id": "g06",
+          "times": 2
+        },
+        {
+          "id": "g08",
+          "times": 2
+        },
+        {
+          "id": "g10",
+          "times": 2
+        }
+      ],
+      "rank": 4,
+      "grade": "D",
+      "comment": "일반상식 강점(82.8%) · 한국사 보충 필요(53.3%)"
+    },
+    {
+      "id": "psample07",
+      "nickname": "예준",
+      "avatar": "🐧",
+      "group": "샘플 3학년 1반",
+      "games": 3,
+      "correct": 52,
+      "total": 84,
+      "rate": 61.9,
+      "weightedRate": 57.4,
+      "bestScore": {
+        "all": 436,
+        "category": null,
+        "speed": 266
+      },
+      "byCategory": {
+        "history": {
+          "correct": 9,
+          "total": 20,
+          "rate": 45
+        },
+        "science": {
+          "correct": 12,
+          "total": 20,
+          "rate": 60
+        },
+        "geography": {
+          "correct": 15,
+          "total": 20,
+          "rate": 75
+        },
+        "general": {
+          "correct": 16,
+          "total": 24,
+          "rate": 66.7
+        }
+      },
+      "strong": "geography",
+      "weak": "history",
+      "avgSec": 6.4,
+      "hintRate": 26.2,
+      "timeouts": 0,
+      "maxCombo": 9,
+      "lastPlayed": "2026-12-03T21:35:15+09:00",
+      "topMissed": [
+        {
+          "id": "h02",
+          "times": 2
+        },
+        {
+          "id": "h04",
+          "times": 2
+        },
+        {
+          "id": "h05",
+          "times": 2
+        }
+      ],
+      "rank": 5,
+      "grade": "D",
+      "comment": "지리 강점(75%) · 한국사 보충 필요(45%) · 힌트 사용 26.2%로 많음"
+    },
+    {
+      "id": "psample03",
+      "nickname": "지호",
+      "avatar": "🐯",
+      "group": "샘플 3학년 1반",
+      "games": 4,
+      "correct": 50,
+      "total": 86,
+      "rate": 58.1,
+      "weightedRate": 53.6,
+      "bestScore": {
+        "all": 518,
+        "category": 113,
+        "speed": 151
+      },
+      "byCategory": {
+        "history": {
+          "correct": 10,
+          "total": 15,
+          "rate": 66.7
+        },
+        "science": {
+          "correct": 14,
+          "total": 31,
+          "rate": 45.2
+        },
+        "geography": {
+          "correct": 16,
+          "total": 26,
+          "rate": 61.5
+        },
+        "general": {
+          "correct": 10,
+          "total": 14,
+          "rate": 71.4
+        }
+      },
+      "strong": "general",
+      "weak": "science",
+      "avgSec": 8.2,
+      "hintRate": 22.1,
+      "timeouts": 0,
+      "maxCombo": 6,
+      "lastPlayed": "2026-12-05T21:44:44+09:00",
+      "topMissed": [
+        {
+          "id": "g10",
+          "times": 3
+        },
+        {
+          "id": "s03",
+          "times": 3
+        },
+        {
+          "id": "s05",
+          "times": 3
+        }
+      ],
+      "rank": 6,
+      "grade": "F",
+      "comment": "일반상식 강점(71.4%) · 과학 보충 필요(45.2%)"
+    },
+    {
+      "id": "psample08",
+      "nickname": "지우",
+      "avatar": "🎩",
+      "group": "샘플 3학년 1반",
+      "games": 2,
+      "correct": 35,
+      "total": 64,
+      "rate": 54.7,
+      "weightedRate": 51.3,
+      "bestScore": {
+        "all": 462,
+        "category": null,
+        "speed": 160
+      },
+      "byCategory": {
+        "history": {
+          "correct": 8,
+          "total": 16,
+          "rate": 50
+        },
+        "science": {
+          "correct": 9,
+          "total": 15,
+          "rate": 60
+        },
+        "geography": {
+          "correct": 9,
+          "total": 17,
+          "rate": 52.9
+        },
+        "general": {
+          "correct": 9,
+          "total": 16,
+          "rate": 56.3
+        }
+      },
+      "strong": "science",
+      "weak": "history",
+      "avgSec": 9.2,
+      "hintRate": 12.5,
+      "timeouts": 0,
+      "maxCombo": 6,
+      "lastPlayed": "2026-11-29T19:15:40+09:00",
+      "topMissed": [
+        {
+          "id": "g10",
+          "times": 2
+        },
+        {
+          "id": "h03",
+          "times": 2
+        },
+        {
+          "id": "h05",
+          "times": 2
+        }
+      ],
+      "rank": 7,
+      "grade": "F",
+      "comment": "과학 강점(60%) · 한국사 보충 필요(50%) · 참여 횟수 적음"
+    },
+    {
+      "id": "psample05",
+      "nickname": "도윤",
+      "avatar": "🐼",
+      "group": "샘플 3학년 1반",
+      "games": 3,
+      "correct": 68,
+      "total": 132,
+      "rate": 51.5,
+      "weightedRate": 47.7,
+      "bestScore": {
+        "all": 420,
+        "category": null,
+        "speed": null
+      },
+      "byCategory": {
+        "history": {
+          "correct": 11,
+          "total": 33,
+          "rate": 33.3
+        },
+        "science": {
+          "correct": 19,
+          "total": 33,
+          "rate": 57.6
+        },
+        "geography": {
+          "correct": 16,
+          "total": 33,
+          "rate": 48.5
+        },
+        "general": {
+          "correct": 22,
+          "total": 33,
+          "rate": 66.7
+        }
+      },
+      "strong": "general",
+      "weak": "history",
+      "avgSec": 9.8,
+      "hintRate": 37.9,
+      "timeouts": 7,
+      "maxCombo": 5,
+      "lastPlayed": "2026-11-25T20:32:30+09:00",
+      "topMissed": [
+        {
+          "id": "g07",
+          "times": 3
+        },
+        {
+          "id": "g10",
+          "times": 3
+        },
+        {
+          "id": "h01",
+          "times": 3
+        }
+      ],
+      "rank": 8,
+      "grade": "F",
+      "comment": "일반상식 강점(66.7%) · 한국사 보충 필요(33.3%) · 힌트 사용 37.9%로 많음 · 시간 초과 7번"
+    }
+  ]
+}

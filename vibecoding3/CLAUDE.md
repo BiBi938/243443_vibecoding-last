@@ -35,6 +35,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 | `/quiz-stats` | 진행 현황, 보기 편향, 실제 정답률 | `tools/quiz-stats.js` |
 | `/quiz-leaderboard` | `results/` 기록 집계, 리더보드 갱신 | `tools/leaderboard.js` |
 | `/quiz-daily` | 일일 업데이트: 구조·분포·결손·중복 확인 → 과목마다 1문제 추가·검증 → 백업 → 리포트 | `tools/quiz-daily.js` |
+| `/collect-results` | (선생님 모드 1) `results/` 학생 기록 모으기 | `tools/teacher.js collect` |
+| `/analyze-results` | (선생님 모드 2) 학생별·과목별·문항별 분석 | `tools/teacher.js analyze` |
+| `/create-report` | (선생님 모드 3) 순위·등급, `teacher_report.html` 생성 | `tools/teacher.js report` |
+| `/teacher-dashboard` | 선생님 모드 통합: 위 세 단계를 순서대로 | - |
 
 ## 퀴즈 문제 교차검증 규칙 (questions.js를 추가·수정할 때 항상 적용)
 
