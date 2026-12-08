@@ -19,8 +19,11 @@ const WEAK_RATE = 50;      // 반 전체 정답률이 이보다 낮은 문제는
 const MIN_SAMPLE = 3;      // 과목 강점·약점은 이만큼 풀어 본 과목에서만 고른다
 const NEEDS_WORK_RATE = 60; // 약점 과목 정답률이 이보다 낮으면 코멘트에 '보충 필요', 아니면 '상대적 약점'
 
-// 등급: 학생별 평균 정답률로 절대 평가
-const GRADE_CUTS = [["A", 90], ["B", 80], ["C", 70], ["D", 60]]; // 이상이면 그 등급, 모두 아니면 F
+// 등급: 반 안에서의 순위로 매기는 상대 평가.
+// 순위(난이도 가중 정답률 순)를 학생 수로 나눈 누적 비율이 기준 이하이면 그 등급, 모두 넘으면 F.
+// 예) 8명: 1등 12.5% → A, 2~4등 → B, 5~6등 → C, 7등 87.5% → D, 8등 → F
+// (처음에는 평균 정답률 절대 평가 A 90/B 80/C 70/D 60이었는데, 문제 수준에 따라 한 등급에 몰려 바꿈)
+const GRADE_CUTS = [["A", 20], ["B", 50], ["C", 80], ["D", 95]];
 
 function readJson(file) {
   const full = path.join(lib.ROOT, file);
@@ -130,17 +133,22 @@ function analyze() {
 }
 
 // ----- 3. report: 등급 매기기 + HTML -----
-function gradeOf(student) {
-  return (GRADE_CUTS.find(([, cut]) => student.rate >= cut) || ["F"])[0];
+// position: 0부터 센 순위, count: 학생 수
+function gradeOf(position, count) {
+  const cumulative = ((position + 1) / count) * 100;
+  return (GRADE_CUTS.find(([, cut]) => cumulative <= cut) || ["F"])[0];
 }
 
 function assignGrades(students) {
   const sorted = students.slice().sort((a, b) => b.weightedRate - a.weightedRate || b.rate - a.rate || b.total - a.total || a.nickname.localeCompare(b.nickname));
+  // 가중 정답률과 정답률이 모두 같은 학생은 같은 순위·같은 등급(앞 학생 기준)을 받는다.
   sorted.forEach((s, i) => {
-    s.rank = i + 1;
-    s.grade = gradeOf(s, i, sorted.length);
+    const prev = sorted[i - 1];
+    const tie = prev && prev.weightedRate === s.weightedRate && prev.rate === s.rate;
+    s.rank = tie ? prev.rank : i + 1;
+    s.grade = gradeOf(s.rank - 1, sorted.length);
   });
-  return { students: sorted, rule: `절대 평가: 평균 정답률 ${GRADE_CUTS.map(([g, c]) => `${g} ${c}% 이상`).join(", ")}, 그 밖은 F` };
+  return { students: sorted, rule: `상대 평가(가중 정답률 순위): ${GRADE_CUTS.map(([g, c]) => `${g} 상위 ${c}%까지`).join(", ")}, 그 아래 F` };
 }
 
 function comment(s, cats) {
