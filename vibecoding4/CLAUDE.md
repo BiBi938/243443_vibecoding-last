@@ -40,4 +40,4 @@ python list_free_models.py      # 무료 모델 확인 (키 필요 없음)
 python test_api.py              # 연동 테스트
 ```
 
-테스트가 404(No endpoints)로 실패하면 그 무료 모델이 내려간 것이다. `list_free_models.py`에서 고른 id로 `.env`를 바꾼다. 429는 요청 한도라 잠시 뒤 다시 한다.
+테스트가 404(No endpoints)로 실패하면 그 무료 모델이 내려간 것이다. `list_free_models.py`에서 고른 id로 `.env`를 바꾼다. 429(요청 한도·서버 혼잡)와 5xx는 `chat()`이 5초, 15초 기다렸다가 두 번 더 보낸다. 그래도 실패하면 다른 무료 모델로 바꾼다.

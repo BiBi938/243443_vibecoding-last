@@ -15,7 +15,7 @@ def run(label, model, messages):
     print(f"\n[{label}] 모델: {model}")
     started = time.time()
     try:
-        answer, data = chat(model, messages)
+        answer, data = chat(model, messages, on_retry=lambda n, wait, err: print(f"  {n}번째 시도 실패({err}) → {wait}초 뒤 다시 시도"))
     except ApiError as error:
         print(f"  실패: {error}")
         if "404" in str(error) or "No endpoints" in str(error):

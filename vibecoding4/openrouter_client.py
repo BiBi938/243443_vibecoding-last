@@ -5,6 +5,7 @@
 import base64
 import mimetypes
 import os
+import time
 from pathlib import Path
 
 import requests
@@ -14,6 +15,8 @@ BASE_DIR = Path(__file__).resolve().parent
 API_URL = "https://openrouter.ai/api/v1/chat/completions"
 MODELS_URL = "https://openrouter.ai/api/v1/models"
 TIMEOUT_SEC = 60
+# 무료 모델은 서버가 붐비면 429를 자주 낸다. 이만큼 기다렸다가 다시 보낸다(초). 길이 = 재시도 횟수
+RETRY_WAITS_SEC = (5, 15)
 
 # .env는 이 파일과 같은 폴더(vibecoding4)에서 찾는다. 터미널을 어디서 열었는지와 상관없다.
 load_dotenv(BASE_DIR / ".env")
@@ -24,7 +27,12 @@ class ConfigError(Exception):
 
 
 class ApiError(Exception):
-    """OpenRouter가 오류를 돌려줬을 때"""
+    """OpenRouter가 오류를 돌려줬을 때. retryable이면 잠시 뒤 다시 보내 볼 만한 오류(429, 5xx)"""
+
+    def __init__(self, message, status=None):
+        super().__init__(message)
+        self.status = status
+        self.retryable = status == 429 or (status is not None and status >= 500)
 
 
 def get_api_key():
@@ -60,8 +68,24 @@ def image_to_data_url(path):
     return f"data:{mime};base64,{encoded}"
 
 
-def chat(model, messages, max_tokens=500):
-    """OpenRouter에 채팅 요청을 보내고 (답변 텍스트, 전체 응답 JSON)을 돌려준다."""
+def chat(model, messages, max_tokens=500, on_retry=None):
+    """OpenRouter에 채팅 요청을 보내고 (답변 텍스트, 전체 응답 JSON)을 돌려준다.
+
+    429(요청 한도·서버 혼잡)나 5xx면 RETRY_WAITS_SEC만큼 기다렸다가 다시 보낸다.
+    on_retry(시도 번호, 대기 초, 오류)를 넘기면 재시도할 때마다 불린다(화면 안내용).
+    """
+    for attempt, wait in enumerate((*RETRY_WAITS_SEC, None), start=1):
+        try:
+            return _chat_once(model, messages, max_tokens)
+        except ApiError as error:
+            if wait is None or not error.retryable:
+                raise
+            if on_retry:
+                on_retry(attempt, wait, error)
+            time.sleep(wait)
+
+
+def _chat_once(model, messages, max_tokens):
     response = requests.post(
         API_URL,
         headers={
@@ -75,11 +99,13 @@ def chat(model, messages, max_tokens=500):
     try:
         data = response.json()
     except ValueError:
-        raise ApiError(f"HTTP {response.status_code}: JSON이 아닌 응답 ({response.text[:200]})")
+        raise ApiError(f"HTTP {response.status_code}: JSON이 아닌 응답 ({response.text[:200]})", response.status_code)
     if response.status_code != 200 or "error" in data:
         error = data.get("error", {})
         message = error.get("message", response.text[:200]) if isinstance(error, dict) else str(error)
-        raise ApiError(f"HTTP {response.status_code}: {message}")
+        # 200인데 본문에 error가 든 경우(프로바이더 오류)는 error.code를 상태로 본다.
+        code = error.get("code") if isinstance(error, dict) and isinstance(error.get("code"), int) else response.status_code
+        raise ApiError(f"HTTP {code}: {message}", code)
     choices = data.get("choices") or []
     if not choices:
         raise ApiError("응답에 choices가 없습니다.")
