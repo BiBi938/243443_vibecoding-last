@@ -20,5 +20,3 @@ Thumbs.db
 # 3단계 로컬 사용자·레시피 데이터
 data/
 
-# 캐릭터 그림은 각자 PC에만 둔다 (공개 저장소에 다른 회사 캐릭터를 올리지 않도록)
-assets/character.png
