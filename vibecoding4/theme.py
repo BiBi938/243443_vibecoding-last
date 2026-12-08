@@ -35,7 +35,8 @@ html, body, .stApp, .stMarkdown, label, button, input, textarea {{ font-family: 
 h1, h2, h3, h4 {{ font-family: 'Noto Sans KR', sans-serif !important; color: {INK}; letter-spacing: -0.2px; }}
 [data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"], [data-testid="collapsedControl"] {{ display: none !important; }}
 header[data-testid="stHeader"] {{ background: transparent; }}
-.block-container {{ position: relative; z-index: 0; padding-top: 1.2rem; padding-bottom: 240px; max-width: 1200px; }}
+/* 화면 폭의 94%까지 쓰되 아주 넓은 모니터에서는 1680px에서 멈춤. 양옆 여백은 화면 폭에 비례 */
+.block-container {{ position: relative; z-index: 0; padding: 1.2rem clamp(16px, 3vw, 56px) 240px; max-width: min(1680px, 94vw); }}
 
 .ck-pink {{ background-color: #fff; background-image: linear-gradient(90deg, rgba(236,112,156,.30) 50%, transparent 50%), linear-gradient(rgba(236,112,156,.30) 50%, transparent 50%); background-size: 22px 22px; }}
 .ck-orange {{ background-color: #fff; background-image: linear-gradient(90deg, rgba(244,140,62,.28) 50%, transparent 50%), linear-gradient(rgba(244,140,62,.28) 50%, transparent 50%); background-size: 18px 18px; }}
