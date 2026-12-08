@@ -190,11 +190,21 @@ body::after {
 }
 
 /* ----- 메뉴 탭 ----- */
+/* 모바일: 6칸 격자에 두 줄. 윗줄은 QUIZ(2칸) + 글자가 긴 WRONG ANSWERS(4칸),
+   아랫줄은 RANKING·STATS·PROFILE 2칸씩. 데스크톱은 한 줄 5칸 */
 .app-nav {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 6px;
   margin-bottom: 14px;
+}
+
+.app-nav .nav-tab {
+  grid-column: span 2;
+}
+
+.app-nav .nav-tab[data-screen="wrong"] {
+  grid-column: span 4;
 }
 
 .nav-tab {
@@ -988,6 +998,220 @@ body::after {
   color: var(--muted);
 }
 
+/* ----- 통계 화면 ----- */
+.stats-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.stats-body[hidden] {
+  display: none;
+}
+
+.stats-summary {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stats-summary li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 6px;
+  background: var(--inset);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.stats-summary li:last-child {
+  grid-column: 1 / -1;
+}
+
+.stat-summary-label {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.stat-summary-value {
+  font-family: var(--sign-font);
+  font-variant-numeric: lining-nums;
+  font-size: 1.3rem;
+  color: var(--gold);
+}
+
+.stats-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stats-heading {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--gold);
+}
+
+.stat-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stat-bars li {
+  display: grid;
+  grid-template-columns: 6.5em 1fr;
+  grid-template-areas: "label value" "track track";
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 4px;
+  font-size: 0.95rem;
+}
+
+.stat-label {
+  grid-area: label;
+}
+
+.stat-value {
+  grid-area: value;
+  text-align: right;
+  color: var(--muted);
+}
+
+.stat-track {
+  grid-area: track;
+  height: 10px;
+  background: var(--inset);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.stat-fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-soft), var(--gold));
+  border-radius: 999px;
+}
+
+.stat-recent li {
+  grid-template-columns: 1fr auto;
+}
+
+.stat-bars .stat-empty,
+.wrong-list .stat-empty {
+  display: block;
+  color: var(--muted);
+  background: none;
+}
+
+.stat-missed-count {
+  flex: none;
+  margin-left: auto;
+  font-size: 0.85rem;
+  color: #f3b3ac;
+}
+
+/* ----- 프로필 화면 ----- */
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.profile-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px;
+  background: var(--inset);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.profile-avatar {
+  font-size: 2.4rem;
+  line-height: 1;
+}
+
+.profile-preview-name {
+  font-family: var(--title-font);
+  font-size: 1.5rem;
+  color: var(--gold);
+  overflow-wrap: anywhere;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+
+.field-label {
+  padding: 0;
+  font-weight: 600;
+  color: var(--cream);
+}
+
+.field-label small {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.field-input {
+  min-height: 48px;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--cream);
+  background: var(--inset);
+  border: 1px solid rgba(240, 223, 192, 0.25);
+  border-radius: 6px;
+}
+
+.field-input::placeholder {
+  color: rgba(209, 173, 127, 0.6);
+}
+
+.field-input:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.avatar-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.avatar-button {
+  font-size: 1.5rem;
+  padding: 6px;
+}
+
+.avatar-button[aria-pressed="true"] {
+  background: var(--row-picked);
+  border: 2px solid var(--gold);
+}
+
+.ranking-table .player-cell {
+  max-width: 8em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 /* ----- 데스크톱 ----- */
 @media (min-width: 640px) {
   :root {
@@ -1009,6 +1233,27 @@ body::after {
 
   .subject-grid {
     grid-template-columns: repeat(4, 1fr);
+  }
+
+  .app-nav {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .app-nav .nav-tab,
+  .app-nav .nav-tab[data-screen="wrong"] {
+    grid-column: auto;
+  }
+
+  .stats-summary {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .stats-summary li:last-child {
+    grid-column: auto;
+  }
+
+  .avatar-grid {
+    grid-template-columns: repeat(8, 1fr);
   }
 
   .choice {

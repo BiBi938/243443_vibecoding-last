@@ -1,9 +1,19 @@
-const SCREENS = ["start", "quiz", "result", "wrong", "ranking"];
-const NAV_SCREENS = ["start", "wrong", "ranking"];
+const SCREENS = ["start", "quiz", "result", "wrong", "ranking", "stats", "profile"];
+const NAV_SCREENS = ["start", "wrong", "ranking", "stats", "profile"];
 const QUESTIONS_PER_CATEGORY = 11;
 const CHOICES_PER_QUESTION = 4;
 const RECORDS_KEY = "quiz-records-v2"; // 점수 규칙이 바뀌어 예전 기록(quiz-records)과 따로 저장한다
 const WRONG_KEY = "quiz-wrong";
+const PROFILE_KEY = "quiz-profile";
+const EXPORT_FORMAT = "quiz-results"; // 선생님 모드(results/ 폴더)가 읽는 내보내기 파일 형식
+const EXPORT_VERSION = 1;
+const AVATARS = ["🎩", "🎤", "🌟", "🎭", "🦊", "🐯", "🐼", "🐧"];
+const DEFAULT_NICKNAME = "PLAYER";
+const NICKNAME_MAX = 12;
+const GROUP_MAX = 20;
+const RECENT_GAMES = 10;  // 통계 화면 '최근 N판 점수'
+const MISSED_TOP = 5;     // 통계 화면 '자주 틀린 문제'
+
 const RANKING_SIZE = 10;
 const TRANSITION_MS = 1500;
 const TIMER_TICK_MS = 100;
@@ -23,12 +33,13 @@ const COMBO_BONUS = { 3: 2, 5: 5, 10: 10 }; // 연속 정답 수에 도달한 �
 const HINT_REMOVE = 2;                      // 힌트(50:50)로 지우는 오답 수
 
 // 게임 모드. 순위표는 모드마다 따로 둔다. (틀린 문제 복습 "review"는 기록하지 않음)
-const MODES = {
-  all: { name: "ALL CHALLENGE", label: "전체도전", rule: "4과목 44문제를 끝까지 푼 도전자만 오를 수 있어요!" },
-  category: { name: "CATEGORY", label: "카테고리별", rule: "한 과목 11문제를 끝까지 푼 기록이 과목 이름과 함께 올라요!" },
-  speed: { name: "SPEED QUIZ", label: "스피드퀴즈", rule: "4과목을 섞은 20문제를 끝까지 버틴 기록만 올라요!" }
-};
+// 문제 수가 바뀌어도 안내 문구가 따라가도록 rule은 함수로 둔다.
 const SPEED_QUESTIONS = 20;
+const MODES = {
+  all: { name: "ALL CHALLENGE", label: "전체도전", rule: () => `${CATEGORIES.length}과목 ${allQuestionCount()}문제를 끝까지 푼 도전자만 오를 수 있어요!` },
+  category: { name: "CATEGORY", label: "카테고리별", rule: () => `한 과목 ${QUESTIONS_PER_CATEGORY}문제를 끝까지 푼 기록이 과목 이름과 함께 올라요!` },
+  speed: { name: "SPEED QUIZ", label: "스피드퀴즈", rule: () => `${CATEGORIES.length}과목을 섞은 ${SPEED_QUESTIONS}문제를 끝까지 버틴 기록만 올라요!` }
+};
 const TIMEOUT = -1; // picked 값: 시간 초과
 
 const el = {
@@ -36,6 +47,10 @@ const el = {
   nav: document.getElementById("app-nav"),
   wrongBadge: document.getElementById("wrong-badge"),
   startTitle: document.getElementById("start-title"),
+  startPlayer: document.getElementById("start-player"),
+  allStartSub: document.getElementById("all-start-sub"),
+  categoryStartSub: document.getElementById("category-start-sub"),
+  speedStartSub: document.getElementById("speed-start-sub"),
   startError: document.getElementById("start-error"),
   subjectButtons: document.getElementById("subject-buttons"),
   allStartButton: document.getElementById("all-start-button"),
@@ -87,7 +102,30 @@ const el = {
   rankingBody: document.getElementById("ranking-body"),
   rankingNote: document.getElementById("ranking-note"),
   homeButton: document.getElementById("home-button"),
-  resetButton: document.getElementById("reset-button")
+  resetButton: document.getElementById("reset-button"),
+  statsTitle: document.getElementById("stats-title"),
+  statsPlayer: document.getElementById("stats-player"),
+  statsEmpty: document.getElementById("stats-empty"),
+  statsBody: document.getElementById("stats-body"),
+  statsSummary: document.getElementById("stats-summary"),
+  statsCategories: document.getElementById("stats-categories"),
+  statsDifficulties: document.getElementById("stats-difficulties"),
+  statsModes: document.getElementById("stats-modes"),
+  statsRecent: document.getElementById("stats-recent"),
+  statsMissed: document.getElementById("stats-missed"),
+  statsNote: document.getElementById("stats-note"),
+  statsHomeButton: document.getElementById("stats-home-button"),
+  statsProfileButton: document.getElementById("stats-profile-button"),
+  profileTitle: document.getElementById("profile-title"),
+  profileForm: document.getElementById("profile-form"),
+  profileNickname: document.getElementById("profile-nickname"),
+  profileGroup: document.getElementById("profile-group"),
+  profileAvatars: document.getElementById("profile-avatars"),
+  profilePreviewAvatar: document.getElementById("profile-preview-avatar"),
+  profilePreviewName: document.getElementById("profile-preview-name"),
+  profileError: document.getElementById("profile-error"),
+  profileStatus: document.getElementById("profile-status"),
+  profileExportButton: document.getElementById("profile-export-button")
 };
 
 // 게임 진행 상태 (메모리, 저장 안 함)
@@ -104,7 +142,8 @@ const state = {
   startedAt: null,    // Date.now()
   endedAt: null,      // 마지막 문제에 답한 시각 (그만두면 그만둔 시각)
   quit: false,        // 중간에 그만뒀는지
-  wrongAnswers: []    // 이번 판 오답 노트용
+  wrongAnswers: [],   // 이번 판 오답 노트용
+  answerLog: []       // 이번 판 문항별 기록 (답한 순서). 기록에 answers로 저장해 통계·선생님 모드에서 쓴다
 };
 
 let currentScreen = "start";
@@ -114,6 +153,7 @@ let questionTimer = null;   // 문제 시간을 재는 setInterval
 let lastRecordId = null;    // 순위표에서 강조할 방금 기록
 let rankingMode = "all";    // 순위표에서 보고 있는 모드
 let questionById = new Map();
+let profileAvatar = AVATARS[0]; // 프로필 화면에서 고르고 있는 아바타 (저장 전)
 
 // 지정한 화면 하나만 보이고 나머지는 숨긴다.
 function showScreen(name) {
@@ -189,6 +229,10 @@ function categoryOf(key) {
 
 function categoryName(key) {
   return categoryOf(key).name;
+}
+
+function allQuestionCount() {
+  return CATEGORIES.length * QUESTIONS_PER_CATEGORY;
 }
 
 // 보기를 섞고, 정답 문자열 기준으로 새 정답 인덱스를 다시 계산한다.
@@ -373,6 +417,7 @@ function startGame(mode, plan, category = null) {
   state.endedAt = null;
   state.quit = false;
   state.wrongAnswers = [];
+  state.answerLog = [];
 
   showScreen("quiz");
   renderQuestion();
@@ -574,6 +619,16 @@ function answer(index) {
   const q = s.queue[s.index];
   const correct = index === q.answer;
   s.result = scoreAnswer(q, correct, s.spentMs, s.removed !== null);
+  state.answerLog.push({
+    id: q.id,
+    category: q.category,
+    difficulty: q.difficulty,
+    correct,
+    timedOut: index === TIMEOUT,
+    hint: s.removed !== null,
+    ms: Math.round(s.spentMs),
+    points: s.result.total
+  });
   if (correct) {
     s.correct += 1;
     s.points += s.result.total;
@@ -735,8 +790,11 @@ function finishGame() {
     rankText = `${totalQuestions()}문제 중 ${answeredQuestions().length}문제를 풀고 무대를 내려오셨네요! 중간에 그만둔 판은 순위표에 오르지 않아요!`;
   } else if (isRankedGame()) {
     const now = new Date();
+    const profile = loadProfile();
     const record = {
       id: String(now.getTime()),
+      playerId: profile.id,
+      player: profile.nickname,
       mode: state.mode,
       category: state.category,
       score: totalScore(),
@@ -745,7 +803,8 @@ function finishGame() {
       maxCombo: state.maxCombo,
       categoryScores: { ...state.categoryScores },
       elapsedSec,
-      playedAt: toLocalISOString(now)
+      playedAt: toLocalISOString(now),
+      answers: state.answerLog.slice()
     };
     const records = loadRecords();
     records.push(record);
@@ -754,7 +813,7 @@ function finishGame() {
     lastRecordId = record.id;
     rankingMode = state.mode;
     const rank = board.indexOf(record) + 1;
-    rankText = `${MODES[state.mode].label} ${board.length}개 기록 중 ${rank}위! ${rank === 1 ? "오늘의 챔피언 탄생입니다!" : "큰 박수 부탁드립니다!"}`;
+    rankText = `${profile.nickname} 님, ${MODES[state.mode].label} ${board.length}개 기록 중 ${rank}위! ${rank === 1 ? "오늘의 챔피언 탄생입니다!" : "큰 박수 부탁드립니다!"}`;
   } else {
     rankText = "복습 무대는 순위표에 기록되지 않아요! 그래도 실력은 확실히 늘었죠?!";
   }
@@ -883,11 +942,11 @@ function renderRankingTabs() {
 
 function renderRanking() {
   renderRankingTabs();
-  el.rankingRule.textContent = MODES[rankingMode].rule;
+  el.rankingRule.textContent = MODES[rankingMode].rule();
 
   // 카테고리별 순위표에는 어느 과목 기록인지 함께 보여준다.
   const showSubject = rankingMode === "category";
-  const headers = ["RANK", ...(showSubject ? ["SUBJECT"] : []), "SCORE", "CORRECT", "TIME", "DATE"];
+  const headers = ["RANK", "PLAYER", ...(showSubject ? ["SUBJECT"] : []), "SCORE", "CORRECT", "TIME", "DATE"];
   const headRow = document.createElement("tr");
   headRow.append(...headers.map((h) => {
     const th = textEl("th", h);
@@ -914,7 +973,7 @@ function renderRanking() {
         tr.setAttribute("aria-current", "true");
         rank.append(textEl("span", "NEW", "current-tag"));
       }
-      tr.append(rank);
+      tr.append(rank, textEl("td", r.player || "-", "player-cell"));
       if (showSubject) tr.append(textEl("td", categoryOf(r.category) ? categoryName(r.category) : "-"));
       tr.append(
         textEl("td", `${r.score}`),
@@ -942,14 +1001,285 @@ function resetRecords() {
 }
 
 function goHome() {
+  renderStartTexts();
   showScreen("start");
   el.startTitle.focus();
+}
+
+// 시작 화면 인사와 모드별 문제 수. 문제 수가 바뀌어도 상수에서 다시 계산한다.
+function renderStartTexts() {
+  const { nickname, avatar } = loadProfile();
+  el.startPlayer.textContent = `${avatar} ${nickname} 님, QUIZ SHOW에 오신 걸 환영합니다!`;
+  el.allStartSub.textContent = `전체도전 · ${CATEGORIES.length}과목 ${allQuestionCount()}문제`;
+  el.categoryStartSub.textContent = `카테고리별 · 고른 과목 ${QUESTIONS_PER_CATEGORY}문제`;
+  el.speedStartSub.textContent = `스피드퀴즈 · ${CATEGORIES.length}과목 섞어 무작위 ${SPEED_QUESTIONS}문제`;
 }
 
 function goTo(screen) {
   if (screen === "wrong") showWrong();
   else if (screen === "ranking") showRanking();
+  else if (screen === "stats") showStats();
+  else if (screen === "profile") showProfile();
   else goHome();
+}
+
+// ----- 프로필 -----
+
+function newPlayerId() {
+  return `p${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+}
+
+function cleanText(value, max) {
+  return String(value ?? "").replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, max);
+}
+
+// 프로필이 없거나 값이 잘못되면 기본값으로 채워 저장한다. id는 닉네임을 바꿔도 그대로 둔다.
+function loadProfile() {
+  const saved = readStorage(PROFILE_KEY, null);
+  const profile = {
+    id: saved && typeof saved.id === "string" && saved.id ? saved.id : newPlayerId(),
+    nickname: cleanText(saved && saved.nickname, NICKNAME_MAX) || DEFAULT_NICKNAME,
+    avatar: saved && AVATARS.includes(saved.avatar) ? saved.avatar : AVATARS[0],
+    group: cleanText(saved && saved.group, GROUP_MAX),
+    createdAt: saved && typeof saved.createdAt === "string" ? saved.createdAt : toLocalISOString(new Date())
+  };
+  if (!saved || JSON.stringify(saved) !== JSON.stringify(profile)) writeStorage(PROFILE_KEY, profile);
+  return profile;
+}
+
+// 이 프로필의 기록. playerId가 없는 예전 기록(프로필 기능 전)은 이 브라우저 주인의 기록으로 본다.
+function myRecords(profile = loadProfile()) {
+  return loadRecords().filter((r) => !r.playerId || r.playerId === profile.id);
+}
+
+function showProfile() {
+  renderProfile();
+  showScreen("profile");
+  el.profileTitle.focus();
+}
+
+function renderProfile() {
+  const profile = loadProfile();
+  profileAvatar = profile.avatar;
+  el.profileNickname.value = profile.nickname;
+  el.profileGroup.value = profile.group;
+  el.profileError.hidden = true;
+  el.profileStatus.textContent = "";
+  renderAvatarButtons();
+  renderProfilePreview();
+}
+
+function renderAvatarButtons() {
+  el.profileAvatars.replaceChildren(...AVATARS.map((avatar) => {
+    const button = textEl("button", avatar, "btn avatar-button");
+    button.type = "button";
+    button.setAttribute("aria-pressed", String(avatar === profileAvatar));
+    button.setAttribute("aria-label", `아바타 ${avatar}`);
+    button.addEventListener("click", () => {
+      profileAvatar = avatar;
+      renderAvatarButtons();
+      renderProfilePreview();
+      el.profileAvatars.querySelector('[aria-pressed="true"]').focus();
+    });
+    return button;
+  }));
+}
+
+function renderProfilePreview() {
+  el.profilePreviewAvatar.textContent = profileAvatar;
+  el.profilePreviewName.textContent = cleanText(el.profileNickname.value, NICKNAME_MAX) || DEFAULT_NICKNAME;
+}
+
+// 저장하면 이 프로필로 남긴 기록의 이름도 새 닉네임으로 바꾼다.
+function saveProfile(event) {
+  event.preventDefault();
+  const nickname = cleanText(el.profileNickname.value, NICKNAME_MAX);
+  if (!nickname) {
+    el.profileError.textContent = `닉네임을 1~${NICKNAME_MAX}자로 적어 주세요!`;
+    el.profileError.hidden = false;
+    el.profileStatus.textContent = "";
+    el.profileNickname.focus();
+    return;
+  }
+  const profile = { ...loadProfile(), nickname, avatar: profileAvatar, group: cleanText(el.profileGroup.value, GROUP_MAX) };
+  const records = loadRecords().map((r) => (r.playerId === profile.id ? { ...r, player: nickname } : r));
+  if (!writeStorage(PROFILE_KEY, profile) || !writeStorage(RECORDS_KEY, records)) {
+    el.profileError.textContent = "앗, 이름표를 저장하지 못했어요! 브라우저 저장 공간을 확인해 주세요!";
+    el.profileError.hidden = false;
+    return;
+  }
+  el.profileError.hidden = true;
+  el.profileNickname.value = nickname;
+  el.profileGroup.value = profile.group;
+  el.profileStatus.textContent = `${profile.avatar} ${nickname} 님의 이름표를 저장했어요!`;
+}
+
+// 내 기록을 JSON 파일로 내려받는다. 선생님은 이 파일들을 results/ 폴더에 모아 /teacher-dashboard를 실행한다.
+function exportRecords() {
+  const profile = loadProfile();
+  const records = myRecords(profile).map((r) => ({ ...r, playerId: profile.id, player: profile.nickname }));
+  if (records.length === 0) {
+    el.profileStatus.textContent = "아직 내보낼 기록이 없어요! 한 판 끝까지 풀고 다시 눌러 주세요!";
+    return;
+  }
+  const now = new Date();
+  const payload = {
+    format: EXPORT_FORMAT,
+    version: EXPORT_VERSION,
+    exportedAt: toLocalISOString(now),
+    player: { id: profile.id, nickname: profile.nickname, avatar: profile.avatar, group: profile.group },
+    records
+  };
+  const safeName = profile.nickname.replace(/[^\p{L}\p{N}_-]/gu, "_");
+  const date = toLocalISOString(now).slice(0, 10).replace(/-/g, "");
+  const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `quiz-results-${safeName}-${date}.json`;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 0);
+  el.profileStatus.textContent = `기록 ${records.length}판을 ${link.download} 파일로 내보냈어요!`;
+}
+
+// ----- 통계 화면 -----
+
+function percent(correct, total) {
+  return total === 0 ? 0 : Math.round((correct / total) * 100);
+}
+
+// 기록 목록으로 통계를 계산한다. 화면과 떨어진 순수 함수라 그대로 검사할 수 있다.
+function computeStats(records) {
+  const withAnswers = records.filter((r) => Array.isArray(r.answers) && r.answers.length > 0);
+  const answers = withAnswers.flatMap((r) => r.answers);
+  const tally = (keyOf) => {
+    const map = {};
+    answers.forEach((a) => {
+      const key = keyOf(a);
+      map[key] = map[key] || { correct: 0, total: 0 };
+      map[key].total += 1;
+      if (a.correct) map[key].correct += 1;
+    });
+    return map;
+  };
+
+  const missed = {};
+  answers.forEach((a) => {
+    missed[a.id] = missed[a.id] || { id: a.id, category: a.category, wrong: 0, total: 0 };
+    missed[a.id].total += 1;
+    if (!a.correct) missed[a.id].wrong += 1;
+  });
+
+  const modes = {};
+  records.forEach((r) => {
+    const m = modes[r.mode] || { plays: 0, best: null };
+    m.plays += 1;
+    if (!m.best || sortRecords([r, m.best])[0] === r) m.best = r;
+    modes[r.mode] = m;
+  });
+
+  return {
+    plays: records.length,
+    correct: records.reduce((sum, r) => sum + r.correct, 0),
+    total: records.reduce((sum, r) => sum + (r.total || 0), 0),
+    maxCombo: records.reduce((max, r) => Math.max(max, r.maxCombo || 0), 0),
+    playSec: records.reduce((sum, r) => sum + r.elapsedSec, 0),
+    byCategory: tally((a) => a.category),
+    byDifficulty: tally((a) => a.difficulty),
+    modes,
+    recent: records.slice().sort((a, b) => b.playedAt.localeCompare(a.playedAt)).slice(0, RECENT_GAMES),
+    missed: Object.values(missed).filter((m) => m.wrong > 0)
+      .sort((a, b) => b.wrong - a.wrong || b.wrong / b.total - a.wrong / a.total || a.id.localeCompare(b.id)),
+    answeredGames: withAnswers.length
+  };
+}
+
+function showStats() {
+  renderStats();
+  showScreen("stats");
+  el.statsTitle.focus();
+}
+
+function statBar(label, valueText, ratio) {
+  const li = document.createElement("li");
+  const track = document.createElement("span");
+  track.className = "stat-track";
+  track.setAttribute("aria-hidden", "true");
+  const fill = document.createElement("span");
+  fill.className = "stat-fill";
+  fill.style.width = `${Math.round(Math.max(0, Math.min(1, ratio)) * 100)}%`;
+  track.append(fill);
+  li.append(textEl("span", label, "stat-label"), track, textEl("span", valueText, "stat-value"));
+  return li;
+}
+
+function summaryItem(label, value) {
+  const li = document.createElement("li");
+  li.append(textEl("span", label, "stat-summary-label"), textEl("strong", value, "stat-summary-value"));
+  return li;
+}
+
+function modeLabel(r) {
+  return r.mode === "category" && categoryOf(r.category) ? `${MODES.category.label}·${categoryName(r.category)}` : MODES[r.mode].label;
+}
+
+function renderStats() {
+  const profile = loadProfile();
+  const records = myRecords(profile);
+  const stats = computeStats(records);
+  el.statsPlayer.textContent = `${profile.avatar} ${profile.nickname}${profile.group ? ` (${profile.group})` : ""} 님의 무대 기록`;
+  el.statsEmpty.hidden = stats.plays > 0;
+  el.statsBody.hidden = stats.plays === 0;
+  if (stats.plays === 0) return;
+
+  el.statsSummary.replaceChildren(
+    summaryItem("플레이", `${stats.plays}판`),
+    summaryItem("푼 문제", `${stats.total}문제`),
+    summaryItem("정답률", `${percent(stats.correct, stats.total)}%`),
+    summaryItem("최고 콤보", `${stats.maxCombo}연속`),
+    summaryItem("플레이 시간", formatTime(stats.playSec))
+  );
+
+  const bars = (map, entries) => entries.filter(([key]) => map[key]).map(([key, label]) => {
+    const { correct, total } = map[key];
+    return statBar(label, `${percent(correct, total)}% (${correct}/${total})`, correct / total);
+  });
+  const categoryBars = bars(stats.byCategory, CATEGORIES.map(({ key, name }) => [key, name]));
+  const difficultyBars = bars(stats.byDifficulty, Object.keys(DIFFICULTIES).map((key) => [key, difficultyLabel(key)]));
+  const noAnswers = () => [textEl("li", "문항별 기록이 있는 판이 아직 없어요!", "stat-empty")];
+  el.statsCategories.replaceChildren(...(categoryBars.length ? categoryBars : noAnswers()));
+  el.statsDifficulties.replaceChildren(...(difficultyBars.length ? difficultyBars : noAnswers()));
+
+  el.statsModes.replaceChildren(...Object.keys(MODES).map((mode) => {
+    const m = stats.modes[mode];
+    const li = document.createElement("li");
+    li.append(textEl("span", `${MODES[mode].label} (${m ? m.plays : 0}판)`),
+      textEl("span", m ? `${m.best.score}점 · ${m.best.correct}/${m.best.total} · ${formatTime(m.best.elapsedSec)}` : "-"));
+    return li;
+  }));
+
+  el.statsRecent.replaceChildren(...stats.recent.map((r) => statBar(
+    `${r.playedAt.slice(5, 10).replace("-", ".")} ${modeLabel(r)}`,
+    `${r.score}점 · ${percent(r.correct, r.total)}%`,
+    r.total ? r.correct / r.total : 0
+  )));
+
+  const missed = stats.missed.filter((m) => questionById.has(m.id) && categoryOf(m.category)).slice(0, MISSED_TOP);
+  el.statsMissed.replaceChildren(...(missed.length ? missed.map((m) => {
+    const q = questionById.get(m.id);
+    const li = document.createElement("li");
+    li.append(textEl("span", categoryName(m.category), "badge"),
+      textEl("span", q.question, "wrong-list-question"),
+      textEl("span", `${m.wrong}/${m.total}회 틀림`, "stat-missed-count"));
+    return li;
+  }) : [textEl("li", "틀린 문제가 없어요! 완벽한 무대였습니다!", "stat-empty")]));
+
+  const legacy = stats.plays - stats.answeredGames;
+  el.statsNote.hidden = legacy === 0;
+  el.statsNote.textContent = legacy > 0
+    ? `예전 기록 ${legacy}판은 문항별 기록이 없어서 과목별·난이도별 정답률과 자주 틀린 문제에서 빠졌어요.`
+    : "";
 }
 
 // ----- 이벤트 -----
@@ -970,6 +1300,11 @@ el.wrongRetryButton.addEventListener("click", startReview);
 el.wrongClearButton.addEventListener("click", clearWrong);
 el.homeButton.addEventListener("click", goHome);
 el.resetButton.addEventListener("click", resetRecords);
+el.statsHomeButton.addEventListener("click", goHome);
+el.statsProfileButton.addEventListener("click", showProfile);
+el.profileForm.addEventListener("submit", saveProfile);
+el.profileNickname.addEventListener("input", renderProfilePreview);
+el.profileExportButton.addEventListener("click", exportRecords);
 
 document.addEventListener("keydown", (event) => {
   if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
@@ -992,4 +1327,5 @@ if (dataValid) {
   renderSubjectButtons();
 }
 updateStartButtons();
+renderStartTexts();
 showScreen("start");

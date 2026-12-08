@@ -19,6 +19,8 @@
       <button class="nav-tab" type="button" data-screen="start">QUIZ</button>
       <button class="nav-tab" type="button" data-screen="wrong">WRONG ANSWERS <span id="wrong-badge" class="nav-badge">0</span></button>
       <button class="nav-tab" type="button" data-screen="ranking">RANKING</button>
+      <button class="nav-tab" type="button" data-screen="stats">STATS</button>
+      <button class="nav-tab" type="button" data-screen="profile">PROFILE</button>
     </nav>
 
     <!-- 시작 화면 -->
@@ -44,22 +46,22 @@
           </g>
         </svg>
       </h1>
-      <p class="rules">QUIZ SHOW에 오신 걸 환영합니다!<br>오늘 도전할 무대를 골라 주세요!</p>
+      <p class="rules"><span id="start-player">QUIZ SHOW에 오신 걸 환영합니다!</span><br>오늘 도전할 무대를 골라 주세요!</p>
       <p id="start-error" class="hint" hidden>앗, 무대 뒤에 문제가 생겼어요! 문제 데이터를 고칠 때까지 잠시만 기다려 주세요! (콘솔 확인)</p>
 
       <button id="all-start-button" class="btn btn-primary btn-all" type="button">
         <span>ALL CHALLENGE</span>
-        <small class="btn-sub">전체도전 · 4과목 44문제</small>
+        <small id="all-start-sub" class="btn-sub">전체도전 · 4과목 44문제</small>
       </button>
 
       <div class="mode-group">
-        <p class="mode-title">CATEGORY <small>카테고리별 · 고른 과목 11문제</small></p>
+        <p class="mode-title">CATEGORY <small id="category-start-sub">카테고리별 · 고른 과목 11문제</small></p>
         <div id="subject-buttons" class="subject-grid" role="group" aria-label="Choose a subject"></div>
       </div>
 
       <button id="speed-start-button" class="btn btn-dark btn-all" type="button">
         <span>SPEED QUIZ</span>
-        <small class="btn-sub">스피드퀴즈 · 4과목 섞어 무작위 20문제</small>
+        <small id="speed-start-sub" class="btn-sub">스피드퀴즈 · 4과목 섞어 무작위 20문제</small>
       </button>
 
       <details class="wrong-note score-rules">
@@ -174,6 +176,72 @@
         <button id="home-button" class="btn btn-primary" type="button">HOME</button>
         <button id="reset-button" class="btn btn-danger" type="button">RESET RECORDS</button>
       </div>
+    </section>
+
+    <!-- 통계 화면 -->
+    <section id="screen-stats" class="screen" aria-labelledby="stats-title" hidden>
+      <h2 id="stats-title" class="title" tabindex="-1">STATS</h2>
+      <p id="stats-player" class="rules"></p>
+      <p id="stats-empty" class="empty-note">아직 끝까지 푼 무대가 없어요! 한 판 끝내면 여기에 통계가 쌓입니다!</p>
+      <div id="stats-body" class="stats-body">
+        <ul id="stats-summary" class="stats-summary" aria-label="Summary"></ul>
+        <section class="stats-block" aria-labelledby="stats-category-title">
+          <h3 id="stats-category-title" class="stats-heading">과목별 정답률</h3>
+          <ul id="stats-categories" class="stat-bars"></ul>
+        </section>
+        <section class="stats-block" aria-labelledby="stats-difficulty-title">
+          <h3 id="stats-difficulty-title" class="stats-heading">난이도별 정답률</h3>
+          <ul id="stats-difficulties" class="stat-bars"></ul>
+        </section>
+        <section class="stats-block" aria-labelledby="stats-modes-title">
+          <h3 id="stats-modes-title" class="stats-heading">모드별 최고 기록</h3>
+          <ul id="stats-modes" class="result-categories result-breakdown"></ul>
+        </section>
+        <section class="stats-block" aria-labelledby="stats-recent-title">
+          <h3 id="stats-recent-title" class="stats-heading">최근 10판 점수</h3>
+          <ol id="stats-recent" class="stat-bars stat-recent"></ol>
+        </section>
+        <section class="stats-block" aria-labelledby="stats-missed-title">
+          <h3 id="stats-missed-title" class="stats-heading">자주 틀린 문제</h3>
+          <ol id="stats-missed" class="wrong-list"></ol>
+        </section>
+        <p id="stats-note" class="ranking-note"></p>
+      </div>
+      <div class="actions">
+        <button id="stats-home-button" class="btn btn-primary" type="button">HOME</button>
+        <button id="stats-profile-button" class="btn" type="button">PROFILE</button>
+      </div>
+    </section>
+
+    <!-- 프로필 화면 -->
+    <section id="screen-profile" class="screen" aria-labelledby="profile-title" hidden>
+      <h2 id="profile-title" class="title" tabindex="-1">PROFILE</h2>
+      <p class="rules">무대에 오를 이름표를 만들어 주세요! 순위표와 선생님 보고서에 이 이름이 올라가요!</p>
+      <form id="profile-form" class="profile-form" novalidate>
+        <div class="profile-preview" aria-hidden="true">
+          <span id="profile-preview-avatar" class="profile-avatar">🎩</span>
+          <span id="profile-preview-name" class="profile-preview-name">PLAYER</span>
+        </div>
+        <label class="field">
+          <span class="field-label">닉네임 <small>(1~12자)</small></span>
+          <input id="profile-nickname" class="field-input" type="text" maxlength="12" autocomplete="nickname" required>
+        </label>
+        <fieldset class="field">
+          <legend class="field-label">아바타</legend>
+          <div id="profile-avatars" class="avatar-grid"></div>
+        </fieldset>
+        <label class="field">
+          <span class="field-label">반 · 소속 <small>(선택, 20자까지)</small></span>
+          <input id="profile-group" class="field-input" type="text" maxlength="20" placeholder="예: 3학년 1반">
+        </label>
+        <p id="profile-error" class="hint" role="alert" hidden></p>
+        <p id="profile-status" class="ranking-note" role="status"></p>
+        <div class="actions">
+          <button id="profile-save-button" class="btn btn-primary" type="submit">SAVE</button>
+          <button id="profile-export-button" class="btn" type="button">EXPORT RECORDS</button>
+        </div>
+      </form>
+      <p class="ranking-note">EXPORT RECORDS는 내 기록을 JSON 파일로 내려받아요. 선생님께 이 파일을 내면 선생님 모드 보고서에 들어가요!</p>
     </section>
 
   </main>

@@ -7,7 +7,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 상식 퀴즈 게임(화면 타이틀 'QUIZ SHOW'). 순수 HTML/CSS/JavaScript이고 빌드 도구나 서버가 없다. `index.html`을 브라우저로 열면 바로 실행된다.
 
 - 기준 문서는 `PRD.md`다. 기능이나 디자인을 바꾸면 PRD도 함께 고친다.
-- 파일: `index.html`(화면 5개를 `section`으로 전환), `style.css`, `questions.js`(`QUESTIONS`, `CATEGORIES`), `app.js`(게임 로직).
+- 파일: `index.html`(화면 7개를 `section`으로 전환: 시작·퀴즈·결과·틀린 문제·순위·통계·프로필), `style.css`, `questions.js`(`QUESTIONS`, `CATEGORIES`), `app.js`(게임 로직).
+- 화면 문구의 문제 수(44문제, 11문제 등)는 `app.js`가 `QUESTIONS_PER_CATEGORY`에서 계산해 넣는다. 문제 수를 바꿀 때 HTML 문구를 손으로 고치지 않는다.
+- 기록(`quiz-records-v2`)에는 `playerId`, `player`, `answers`(문항별 기록)가 들어간다. 형식을 바꾸면 `tools/`의 스크립트와 선생님 모드 명령어도 함께 확인한다.
 - 타이틀 간판은 `index.html` 안의 인라인 SVG다. 전구 위치는 계산해서 만든 값이라 손으로 하나씩 고치지 말고 모양 전체를 다시 생성한다.
 
 ## Repository layout
