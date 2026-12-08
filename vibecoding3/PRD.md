@@ -243,7 +243,23 @@ const state = {
 - [ ] 기록 내보내기 파일의 `records` 수가 통계 화면의 플레이 판 수와 같다.
 - [ ] 360px 폭에서 메뉴 탭 5개가 잘리지 않고 두 줄로 보인다.
 
-## 9. 열린 질문
+## 9. 유지보수 명령어와 선생님 모드
 
-- 나중에 순위표를 여러 기기에서 공유하려면 서버나 Firebase 같은 외부 저장소가 필요하다.
+반복 작업은 Claude Code 커스텀 명령어(`.claude/commands/*.md`)로 자동화한다. 계산은 `tools/*.js`(Node, 외부 패키지 없음)가 하고, 명령어 파일은 순서와 결과 해석을 맡는다. 명령어 목록은 `CLAUDE.md`에 있다.
+
+| 구분 | 명령어 | 결과 |
+| --- | --- | --- |
+| 검증 | `/quiz-check` (실패하면 종료 코드 1, `&&` 체이닝이 멈춤) | `reports/quiz-check.md` |
+| 통계 | `/quiz-stats` | `reports/quiz-stats.md` |
+| 리더보드 | `/quiz-leaderboard` | `reports/leaderboard.md`, `.json` |
+| 일일 업데이트 | `/quiz-daily`: 구조 파악 → 문항 수·분포 → 결손 파악 → 중복 체크 → 과목마다 1문제 추가·검증 → 백업 → 리포트. 실패하면 작업 전 백업으로 되돌림 | `reports/daily-날짜.md`, `backups/` |
+| 선생님 모드 | `/teacher-dashboard` = `/collect-results` → `/analyze-results` → `/create-report` → `/export-report` | `teacher_report.html`, `report_detailed.csv` |
+
+**선생님 모드 데이터 흐름**: 학생이 프로필 화면에서 EXPORT RECORDS → 선생님이 파일을 `results/`에 모음 → `/teacher-dashboard`. 서버가 없으므로 파일을 직접 모으는 방식이다. `results/sample-*.json`은 `tools/make-sample-results.js`로 만든 실습용 가상 기록이며, 보고서와 CSV에 샘플이라고 표시된다.
+
+**등급 (상대 평가)**: 난이도 가중 정답률(HARD 정답 ×2, MEDIUM ×1.5) 순위의 누적 비율로 A 20%·B 50%·C 80%·D 95%까지, 그 아래 F. 처음엔 평균 정답률 절대 평가(A 90·B 80·C 70·D 60%)였으나 한 등급에 몰려 바꿨다.
+
+## 10. 열린 질문
+
+- 나중에 순위표를 여러 기기에서 공유하려면 서버나 Firebase 같은 외부 저장소가 필요하다. 그 전까지 선생님 모드는 학생이 내보낸 JSON 파일을 모아 쓴다.
 - 카테고리별 순위표는 과목을 섞어 한 표로 보여준다. 과목별로 나눌지는 플레이 기록을 보고 정한다.
