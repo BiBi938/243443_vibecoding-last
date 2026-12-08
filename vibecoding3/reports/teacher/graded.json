@@ -1,6 +1,24 @@
 {
   "rule": "상대 평가(가중 정답률 순위): A 상위 20%까지, B 상위 50%까지, C 상위 80%까지, D 상위 95%까지, 그 아래 F",
   "hasSample": true,
+  "categories": [
+    {
+      "key": "history",
+      "name": "한국사"
+    },
+    {
+      "key": "science",
+      "name": "과학"
+    },
+    {
+      "key": "geography",
+      "name": "지리"
+    },
+    {
+      "key": "general",
+      "name": "일반상식"
+    }
+  ],
   "students": [
     {
       "id": "psample01",

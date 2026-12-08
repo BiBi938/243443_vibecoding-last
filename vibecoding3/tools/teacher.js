@@ -4,6 +4,7 @@
 //   node tools/teacher.js collect   results/*.json → reports/teacher/class-data.json
 //   node tools/teacher.js analyze   class-data.json → reports/teacher/analysis.json
 //   node tools/teacher.js report    analysis.json → teacher_report.html (등급 포함)
+//   node tools/teacher.js export    보고서와 같은 데이터(graded.json) → report_detailed.csv
 "use strict";
 
 const fs = require("fs");
@@ -14,6 +15,8 @@ const TEACHER_DIR = "reports/teacher";
 const CLASS_DATA = `${TEACHER_DIR}/class-data.json`;
 const ANALYSIS = `${TEACHER_DIR}/analysis.json`;
 const REPORT_HTML = "teacher_report.html";
+const GRADED = `${TEACHER_DIR}/graded.json`;
+const REPORT_CSV = "report_detailed.csv";
 
 const WEAK_RATE = 50;      // 반 전체 정답률이 이보다 낮은 문제는 '보충이 필요한 문제'
 const MIN_SAMPLE = 3;      // 과목 강점·약점은 이만큼 풀어 본 과목에서만 고른다
@@ -312,9 +315,39 @@ function report() {
   const analysis = readJson(ANALYSIS);
   const graded = assignGrades(analysis.students);
   graded.students.forEach((s) => { s.comment = comment(s, analysis.categories); });
-  lib.writeFile(`${TEACHER_DIR}/graded.json`, `${JSON.stringify({ rule: graded.rule, hasSample: analysis.hasSample, students: graded.students }, null, 2)}\n`);
+  lib.writeFile(GRADED, `${JSON.stringify({ rule: graded.rule, hasSample: analysis.hasSample, categories: analysis.categories, students: graded.students }, null, 2)}\n`);
   lib.writeFile(REPORT_HTML, renderHtml(analysis, graded));
   return graded;
+}
+
+// ----- 4. export: CSV -----
+// teacher_report.html과 같은 데이터(graded.json)를 쓴다. HTML을 다시 읽어 숫자를 뽑지 않으므로 값이 어긋나지 않는다.
+function csvCell(v) {
+  const text = String(v ?? "");
+  return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+}
+
+function exportCsv() {
+  const graded = readJson(GRADED);
+  const cats = graded.categories;
+  const modes = Object.entries(lib.MODES);
+  const name = (key) => cats.find((c) => c.key === key)?.name || "";
+  const head = ["순위", "닉네임", "반", "판 수", "푼 문제", "맞힌 문제", "정답률(%)", "가중 정답률(%)", "등급",
+    ...cats.map((c) => `${c.name} 정답률(%)`), ...modes.map(([, label]) => `${label} 최고 점수`),
+    "평균 응답(초)", "힌트 사용(%)", "시간 초과", "최고 콤보", "강점 과목", "약점 과목", "자주 틀린 문제", "최근 플레이", "코멘트"];
+  const rows = graded.students.map((s) => [
+    s.rank, s.nickname, s.group, s.games, s.total, s.correct, s.rate, s.weightedRate, s.grade,
+    ...cats.map((c) => (s.byCategory[c.key].total ? s.byCategory[c.key].rate : "")),
+    ...modes.map(([m]) => s.bestScore[m] ?? ""),
+    s.avgSec ?? "", s.hintRate, s.timeouts, s.maxCombo, name(s.strong), name(s.weak),
+    s.topMissed.map((m) => `${m.id}(${m.times}회)`).join(" "), (s.lastPlayed || "").slice(0, 10), s.comment
+  ]);
+  const lines = [head, ...rows].map((r) => r.map(csvCell).join(","));
+  if (graded.hasSample) lines.push("", csvCell("※ 샘플 데이터 포함: results/sample-*.json은 실습용 가상 기록이며 실제 학생 기록이 아님"));
+  lines.push(csvCell(`※ 등급 기준: ${graded.rule}`));
+  // 엑셀에서 한글이 깨지지 않도록 UTF-8 BOM을 붙인다.
+  lib.writeFile(REPORT_CSV, `\uFEFF${lines.join("\r\n")}\r\n`);
+  return { rows: rows.length, columns: head.length };
 }
 
 // ----- 실행 -----
@@ -339,8 +372,12 @@ try {
     console.log(lib.table(["순위", "학생", "정답률", "가중 정답률", "등급", "코멘트"], g.students.map((s) => [s.rank, s.nickname, `${s.rate}%`, `${s.weightedRate}%`, s.grade, s.comment])));
     console.log(`\n등급 기준: ${g.rule}`);
     console.log(`(저장: ${REPORT_HTML}, ${TEACHER_DIR}/graded.json)`);
+  } else if (cmd === "export") {
+    const e = exportCsv();
+    console.log(`내보내기 완료: 학생 ${e.rows}명 × ${e.columns}열`);
+    console.log(`(저장: ${REPORT_CSV})`);
   } else {
-    console.error("사용: node tools/teacher.js collect | analyze | report");
+    console.error("사용: node tools/teacher.js collect | analyze | report | export");
     process.exitCode = 1;
   }
 } catch (error) {
