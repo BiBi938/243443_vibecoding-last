@@ -6,8 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 인공지능활용실습 11~13번 실습 폴더(교재의 `Study-04`). OpenRouter API로 이미지 인식 모델과 텍스트 생성 모델을 연결해 '냉장고를 부탁해'(냉장고 사진 → 재료 인식 → 레시피 추천)를 만든다.
 
-- 11번(API 설정): API 키를 `.env`로 안전하게 쓰는 설정과 연동 테스트 ← 지금 단계
-- 12번(API 활용): PRD 3단계(`PRD_step1~3.md`)로 앱 구현
+- 11번(API 설정): API 키를 `.env`로 안전하게 쓰는 설정과 연동 테스트 (완료)
+- 12번(API 활용): PRD 3단계(`PRD_step1~3.md`)로 앱 구현 ← 지금 단계. 기준 문서는 PRD이고, 기능을 바꾸면 PRD도 고친다
 - 13번(AI 에이전트): 서브에이전트(코드 리뷰어, 최적화, UX 디자이너)로 검토·개선
 
 ## Repository layout
@@ -30,6 +30,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 | `list_free_models.py` | 지금 쓸 수 있는 무료 모델 목록 (이미지 입력 가능 / 텍스트 전용) |
 | `test_api.py` | 두 모델에 실제 요청을 보내 연동 확인 |
 | `api_test_image.png` | 이미지 테스트용 그림 (빨간 원, 파란 사각형) |
+| `app.py` | Streamlit 화면 (`streamlit run app.py`) |
+| `fridge_ai.py` | AI 기능: 사진 줄이기, 재료 인식, 응답에서 JSON 꺼내기 |
+| `tests/` | API 없이 도는 단위 테스트 (`python -m unittest discover tests`) |
+| `입력예제/` | 교재 예제 사진(`냉장고.jpg`). 교재 저장소 것이라 git에 올리지 않음 |
 
 ## 실행 (Windows, 이 폴더에서)
 
@@ -38,6 +42,7 @@ pip install -r requirements.txt
 copy .env.example .env          # 그다음 .env를 열어 키를 넣음
 python list_free_models.py      # 무료 모델 확인 (키 필요 없음)
 python test_api.py              # 연동 테스트
+streamlit run app.py            # 앱 실행 → 브라우저에서 http://localhost:8501
 ```
 
 테스트가 404(No endpoints)로 실패하면 그 무료 모델이 내려간 것이다. `list_free_models.py`에서 고른 id로 `.env`를 바꾼다. 429(요청 한도·서버 혼잡)와 5xx는 `chat()`이 5초, 15초 기다렸다가 두 번 더 보낸다. 그래도 실패하면 다른 무료 모델로 바꾼다.
