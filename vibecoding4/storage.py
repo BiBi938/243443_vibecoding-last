@@ -170,7 +170,7 @@ def dashboard_stats(username):
     for r in items:
         # 저장할 때 쓴 재료(사용자가 고른 재료)를 기준으로 센다. 없으면 레시피 재료 줄에서 이름만.
         names = r.get("source_ingredients") or [ingredient_name(x) for x in r.get("ingredients", [])]
-        counter.update(dict.fromkeys(n for n in names if n))  # 한 레시피 안 중복은 한 번만, 순서는 유지
+        counter.update(list(dict.fromkeys(n for n in names if n)))  # 한 레시피 안 중복은 한 번만, 순서는 유지
     cuisines = Counter(r.get("cuisine") or "기타" for r in items)
     return {
         "saved": len(items),
