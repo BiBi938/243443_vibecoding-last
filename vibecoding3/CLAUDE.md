@@ -23,7 +23,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - 명령어는 `.claude/commands/*.md`에 하나씩 둔다. 기능 하나를 고칠 때는 그 명령어 파일만 고친다.
 - 계산은 `tools/*.js`(Node, 외부 패키지 없음)가 하고, 명령어 파일은 실행 순서와 결과 해석을 맡는다. 같은 입력이면 같은 결과가 나와야 하므로 숫자를 모델이 직접 세지 않고 스크립트 결과를 쓴다.
 - `tools/lib.js`는 `questions.js`와 `app.js`의 `validateQuestions()`·상수를 vm으로 불러온다. `app.js`에서 그 이름이나 모양을 바꾸면 `node tools/quiz-check.js`가 바로 알려 준다.
-- 결과 파일은 `reports/`에 쓴다. 플레이 기록(EXPORT RECORDS 파일)은 `results/`에 모은다. `results/sample-*.json`은 `tools/make-sample-results.js`로 만든 실습용 샘플이며 실제 학생 기록이 아니다.
+- 결과 파일은 `reports/`에 쓴다. 백업은 `backups/`(git에 올리지 않음)에 쓴다. 플레이 기록(EXPORT RECORDS 파일)은 `results/`에 모은다. `results/sample-*.json`은 `tools/make-sample-results.js`로 만든 실습용 샘플이며 실제 학생 기록이 아니다.
 - 검사 명령어(`/quiz-check`)는 오류가 있으면 종료 코드 1을 낸다. `&&`로 이은 명령은 앞 명령이 실패하면 실행하지 않는다.
 
 | 명령어 | 하는 일 | 스크립트 |
@@ -34,6 +34,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 | `/quiz-check` | 전체 문제 형식·중복 검증, 난이도 정리 | `tools/quiz-check.js` |
 | `/quiz-stats` | 진행 현황, 보기 편향, 실제 정답률 | `tools/quiz-stats.js` |
 | `/quiz-leaderboard` | `results/` 기록 집계, 리더보드 갱신 | `tools/leaderboard.js` |
+| `/quiz-daily` | 일일 업데이트: 구조·분포·결손·중복 확인 → 과목마다 1문제 추가·검증 → 백업 → 리포트 | `tools/quiz-daily.js` |
 
 ## 퀴즈 문제 교차검증 규칙 (questions.js를 추가·수정할 때 항상 적용)
 
