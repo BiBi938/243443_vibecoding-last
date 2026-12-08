@@ -1,0 +1,460 @@
+{
+  "updatedAt": "2026-12-08T05:55:15.541Z",
+  "files": [
+    "sample-student01.json",
+    "sample-student02.json",
+    "sample-student03.json",
+    "sample-student04.json",
+    "sample-student05.json",
+    "sample-student06.json",
+    "sample-student07.json",
+    "sample-student08.json"
+  ],
+  "skipped": [],
+  "duplicates": 0,
+  "invalidRecords": 0,
+  "hasSample": true,
+  "games": 28,
+  "modes": [
+    {
+      "mode": "all",
+      "label": "전체도전",
+      "count": 11,
+      "top": [
+        {
+          "rank": 1,
+          "player": "하은",
+          "avatar": "🎤",
+          "category": null,
+          "score": 658,
+          "correct": 34,
+          "total": 44,
+          "elapsedSec": 442,
+          "playedAt": "2026-11-27T22:43:50+09:00"
+        },
+        {
+          "rank": 2,
+          "player": "민준",
+          "avatar": "🦊",
+          "category": null,
+          "score": 643,
+          "correct": 33,
+          "total": 44,
+          "elapsedSec": 371,
+          "playedAt": "2026-11-28T19:08:04+09:00"
+        },
+        {
+          "rank": 3,
+          "player": "수아",
+          "avatar": "🎭",
+          "category": null,
+          "score": 630,
+          "correct": 33,
+          "total": 44,
+          "elapsedSec": 451,
+          "playedAt": "2026-11-26T21:28:25+09:00"
+        },
+        {
+          "rank": 4,
+          "player": "서연",
+          "avatar": "🌟",
+          "category": null,
+          "score": 596,
+          "correct": 31,
+          "total": 44,
+          "elapsedSec": 400,
+          "playedAt": "2026-11-24T20:34:36+09:00"
+        },
+        {
+          "rank": 5,
+          "player": "하은",
+          "avatar": "🎤",
+          "category": null,
+          "score": 553,
+          "correct": 28,
+          "total": 44,
+          "elapsedSec": 436,
+          "playedAt": "2026-12-06T21:22:06+09:00"
+        },
+        {
+          "rank": 6,
+          "player": "지호",
+          "avatar": "🐯",
+          "category": null,
+          "score": 518,
+          "correct": 29,
+          "total": 44,
+          "elapsedSec": 451,
+          "playedAt": "2026-11-29T21:02:52+09:00"
+        },
+        {
+          "rank": 7,
+          "player": "지우",
+          "avatar": "🎩",
+          "category": null,
+          "score": 462,
+          "correct": 26,
+          "total": 44,
+          "elapsedSec": 515,
+          "playedAt": "2026-11-29T19:15:40+09:00"
+        },
+        {
+          "rank": 8,
+          "player": "예준",
+          "avatar": "🐧",
+          "category": null,
+          "score": 436,
+          "correct": 24,
+          "total": 44,
+          "elapsedSec": 379,
+          "playedAt": "2026-11-28T19:50:56+09:00"
+        },
+        {
+          "rank": 9,
+          "player": "도윤",
+          "avatar": "🐼",
+          "category": null,
+          "score": 420,
+          "correct": 25,
+          "total": 44,
+          "elapsedSec": 532,
+          "playedAt": "2026-11-25T20:32:30+09:00"
+        },
+        {
+          "rank": 10,
+          "player": "도윤",
+          "avatar": "🐼",
+          "category": null,
+          "score": 369,
+          "correct": 21,
+          "total": 44,
+          "elapsedSec": 532,
+          "playedAt": "2026-11-25T20:19:39+09:00"
+        }
+      ]
+    },
+    {
+      "mode": "category",
+      "label": "카테고리별",
+      "count": 10,
+      "top": [
+        {
+          "rank": 1,
+          "player": "서연",
+          "avatar": "🌟",
+          "category": "일반상식",
+          "score": 204,
+          "correct": 10,
+          "total": 11,
+          "elapsedSec": 87,
+          "playedAt": "2026-12-02T22:34:26+09:00"
+        },
+        {
+          "rank": 2,
+          "player": "수아",
+          "avatar": "🎭",
+          "category": "지리",
+          "score": 169,
+          "correct": 9,
+          "total": 11,
+          "elapsedSec": 107,
+          "playedAt": "2026-11-28T22:40:58+09:00"
+        },
+        {
+          "rank": 3,
+          "player": "민준",
+          "avatar": "🦊",
+          "category": "일반상식",
+          "score": 157,
+          "correct": 8,
+          "total": 11,
+          "elapsedSec": 92,
+          "playedAt": "2026-11-30T22:38:53+09:00"
+        },
+        {
+          "rank": 4,
+          "player": "하은",
+          "avatar": "🎤",
+          "category": "한국사",
+          "score": 149,
+          "correct": 8,
+          "total": 11,
+          "elapsedSec": 125,
+          "playedAt": "2026-12-01T22:41:20+09:00"
+        },
+        {
+          "rank": 5,
+          "player": "민준",
+          "avatar": "🦊",
+          "category": "지리",
+          "score": 147,
+          "correct": 8,
+          "total": 11,
+          "elapsedSec": 85,
+          "playedAt": "2026-12-05T22:41:23+09:00"
+        },
+        {
+          "rank": 6,
+          "player": "민준",
+          "avatar": "🦊",
+          "category": "일반상식",
+          "score": 147,
+          "correct": 7,
+          "total": 11,
+          "elapsedSec": 96,
+          "playedAt": "2026-11-24T19:14:02+09:00"
+        },
+        {
+          "rank": 7,
+          "player": "수아",
+          "avatar": "🎭",
+          "category": "과학",
+          "score": 131,
+          "correct": 7,
+          "total": 11,
+          "elapsedSec": 111,
+          "playedAt": "2026-12-01T21:45:15+09:00"
+        },
+        {
+          "rank": 8,
+          "player": "지호",
+          "avatar": "🐯",
+          "category": "지리",
+          "score": 113,
+          "correct": 7,
+          "total": 11,
+          "elapsedSec": 124,
+          "playedAt": "2026-12-05T21:44:44+09:00"
+        },
+        {
+          "rank": 9,
+          "player": "서연",
+          "avatar": "🌟",
+          "category": "지리",
+          "score": 90,
+          "correct": 5,
+          "total": 11,
+          "elapsedSec": 105,
+          "playedAt": "2026-12-02T22:00:27+09:00"
+        },
+        {
+          "rank": 10,
+          "player": "지호",
+          "avatar": "🐯",
+          "category": "과학",
+          "score": 88,
+          "correct": 5,
+          "total": 11,
+          "elapsedSec": 119,
+          "playedAt": "2026-11-24T20:13:54+09:00"
+        }
+      ]
+    },
+    {
+      "mode": "speed",
+      "label": "스피드퀴즈",
+      "count": 7,
+      "top": [
+        {
+          "rank": 1,
+          "player": "민준",
+          "avatar": "🦊",
+          "category": null,
+          "score": 317,
+          "correct": 17,
+          "total": 20,
+          "elapsedSec": 161,
+          "playedAt": "2026-11-28T22:12:34+09:00"
+        },
+        {
+          "rank": 2,
+          "player": "수아",
+          "avatar": "🎭",
+          "category": null,
+          "score": 296,
+          "correct": 15,
+          "total": 20,
+          "elapsedSec": 192,
+          "playedAt": "2026-11-28T21:23:56+09:00"
+        },
+        {
+          "rank": 3,
+          "player": "예준",
+          "avatar": "🐧",
+          "category": null,
+          "score": 266,
+          "correct": 14,
+          "total": 20,
+          "elapsedSec": 191,
+          "playedAt": "2026-12-02T21:22:37+09:00"
+        },
+        {
+          "rank": 4,
+          "player": "예준",
+          "avatar": "🐧",
+          "category": null,
+          "score": 251,
+          "correct": 14,
+          "total": 20,
+          "elapsedSec": 175,
+          "playedAt": "2026-12-03T21:35:15+09:00"
+        },
+        {
+          "rank": 5,
+          "player": "서연",
+          "avatar": "🌟",
+          "category": null,
+          "score": 203,
+          "correct": 11,
+          "total": 20,
+          "elapsedSec": 183,
+          "playedAt": "2026-12-01T21:00:30+09:00"
+        },
+        {
+          "rank": 6,
+          "player": "지우",
+          "avatar": "🎩",
+          "category": null,
+          "score": 160,
+          "correct": 9,
+          "total": 20,
+          "elapsedSec": 233,
+          "playedAt": "2026-11-26T22:16:49+09:00"
+        },
+        {
+          "rank": 7,
+          "player": "지호",
+          "avatar": "🐯",
+          "category": null,
+          "score": 151,
+          "correct": 9,
+          "total": 20,
+          "elapsedSec": 226,
+          "playedAt": "2026-11-25T20:53:10+09:00"
+        }
+      ]
+    }
+  ],
+  "overall": [
+    {
+      "player": "민준",
+      "avatar": "🦊",
+      "group": "샘플 3학년 1반",
+      "games": 5,
+      "correct": 73,
+      "total": 97,
+      "rate": 75.3,
+      "best": {
+        "all": 643,
+        "category": 157,
+        "speed": 317
+      },
+      "rank": 1
+    },
+    {
+      "player": "수아",
+      "avatar": "🎭",
+      "group": "샘플 3학년 1반",
+      "games": 4,
+      "correct": 64,
+      "total": 86,
+      "rate": 74.4,
+      "best": {
+        "all": 630,
+        "category": 169,
+        "speed": 296
+      },
+      "rank": 2
+    },
+    {
+      "player": "하은",
+      "avatar": "🎤",
+      "group": "샘플 3학년 1반",
+      "games": 3,
+      "correct": 70,
+      "total": 99,
+      "rate": 70.7,
+      "best": {
+        "all": 658,
+        "category": 149,
+        "speed": null
+      },
+      "rank": 3
+    },
+    {
+      "player": "서연",
+      "avatar": "🌟",
+      "group": "샘플 3학년 1반",
+      "games": 4,
+      "correct": 57,
+      "total": 86,
+      "rate": 66.3,
+      "best": {
+        "all": 596,
+        "category": 204,
+        "speed": 203
+      },
+      "rank": 4
+    },
+    {
+      "player": "예준",
+      "avatar": "🐧",
+      "group": "샘플 3학년 1반",
+      "games": 3,
+      "correct": 52,
+      "total": 84,
+      "rate": 61.9,
+      "best": {
+        "all": 436,
+        "category": null,
+        "speed": 266
+      },
+      "rank": 5
+    },
+    {
+      "player": "지호",
+      "avatar": "🐯",
+      "group": "샘플 3학년 1반",
+      "games": 4,
+      "correct": 50,
+      "total": 86,
+      "rate": 58.1,
+      "best": {
+        "all": 518,
+        "category": 113,
+        "speed": 151
+      },
+      "rank": 6
+    },
+    {
+      "player": "지우",
+      "avatar": "🎩",
+      "group": "샘플 3학년 1반",
+      "games": 2,
+      "correct": 35,
+      "total": 64,
+      "rate": 54.7,
+      "best": {
+        "all": 462,
+        "category": null,
+        "speed": 160
+      },
+      "rank": 7
+    },
+    {
+      "player": "도윤",
+      "avatar": "🐼",
+      "group": "샘플 3학년 1반",
+      "games": 3,
+      "correct": 68,
+      "total": 132,
+      "rate": 51.5,
+      "best": {
+        "all": 420,
+        "category": null,
+        "speed": null
+      },
+      "rank": 8
+    }
+  ]
+}

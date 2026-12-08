@@ -1,0 +1,1071 @@
+{
+  "format": "quiz-results",
+  "version": 1,
+  "sample": true,
+  "note": "선생님 모드 실습용 샘플 데이터. 실제 학생 기록이 아님 (tools/make-sample-results.js로 생성)",
+  "exportedAt": "2026-12-08T09:00:00+09:00",
+  "player": {
+    "id": "psample01",
+    "nickname": "민준",
+    "avatar": "🦊",
+    "group": "샘플 3학년 1반"
+  },
+  "records": [
+    {
+      "id": "1795515242410",
+      "mode": "category",
+      "category": "general",
+      "score": 147,
+      "correct": 7,
+      "total": 11,
+      "maxCombo": 5,
+      "categoryScores": {
+        "general": 7
+      },
+      "elapsedSec": 96,
+      "playedAt": "2026-11-24T19:14:02+09:00",
+      "answers": [
+        {
+          "id": "n07",
+          "category": "general",
+          "difficulty": "hard",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 8391,
+          "points": 25
+        },
+        {
+          "id": "n10",
+          "category": "general",
+          "difficulty": "hard",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 8108,
+          "points": 25
+        },
+        {
+          "id": "n04",
+          "category": "general",
+          "difficulty": "easy",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 5550,
+          "points": 17
+        },
+        {
+          "id": "n05",
+          "category": "general",
+          "difficulty": "easy",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 7084,
+          "points": 15
+        },
+        {
+          "id": "n02",
+          "category": "general",
+          "difficulty": "medium",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 4892,
+          "points": 25
+        },
+        {
+          "id": "n03",
+          "category": "general",
+          "difficulty": "medium",
+          "correct": false,
+          "timedOut": false,
+          "hint": false,
+          "ms": 5976,
+          "points": 0
+        },
+        {
+          "id": "n06",
+          "category": "general",
+          "difficulty": "hard",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 8532,
+          "points": 25
+        },
+        {
+          "id": "n08",
+          "category": "general",
+          "difficulty": "easy",
+          "correct": false,
+          "timedOut": false,
+          "hint": false,
+          "ms": 3828,
+          "points": 0
+        },
+        {
+          "id": "n09",
+          "category": "general",
+          "difficulty": "medium",
+          "correct": false,
+          "timedOut": false,
+          "hint": false,
+          "ms": 5393,
+          "points": 0
+        },
+        {
+          "id": "n11",
+          "category": "general",
+          "difficulty": "medium",
+          "correct": false,
+          "timedOut": false,
+          "hint": false,
+          "ms": 2795,
+          "points": 0
+        },
+        {
+          "id": "n01",
+          "category": "general",
+          "difficulty": "easy",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 8176,
+          "points": 15
+        }
+      ]
+    },
+    {
+      "id": "1795860484039",
+      "mode": "all",
+      "category": null,
+      "score": 643,
+      "correct": 33,
+      "total": 44,
+      "maxCombo": 6,
+      "categoryScores": {
+        "history": 7,
+        "science": 9,
+        "geography": 7,
+        "general": 10
+      },
+      "elapsedSec": 371,
+      "playedAt": "2026-11-28T19:08:04+09:00",
+      "answers": [
+        {
+          "id": "h01",
+          "category": "history",
+          "difficulty": "hard",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 6659,
+          "points": 25
+        },
+        {
+          "id": "h02",
+          "category": "history",
+          "difficulty": "hard",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 5315,
+          "points": 25
+        },
+        {
+          "id": "h03",
+          "category": "history",
+          "difficulty": "easy",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 5788,
+          "points": 17
+        },
+        {
+          "id": "h04",
+          "category": "history",
+          "difficulty": "medium",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 8275,
+          "points": 20
+        },
+        {
+          "id": "h05",
+          "category": "history",
+          "difficulty": "medium",
+          "correct": false,
+          "timedOut": false,
+          "hint": false,
+          "ms": 2453,
+          "points": 0
+        },
+        {
+          "id": "h06",
+          "category": "history",
+          "difficulty": "easy",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 6924,
+          "points": 15
+        },
+        {
+          "id": "h07",
+          "category": "history",
+          "difficulty": "easy",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 5604,
+          "points": 15
+        },
+        {
+          "id": "h08",
+          "category": "history",
+          "difficulty": "medium",
+          "correct": false,
+          "timedOut": false,
+          "hint": false,
+          "ms": 5726,
+          "points": 0
+        },
+        {
+          "id": "h11",
+          "category": "history",
+          "difficulty": "medium",
+          "correct": false,
+          "timedOut": false,
+          "hint": false,
+          "ms": 8107,
+          "points": 0
+        },
+        {
+          "id": "h09",
+          "category": "history",
+          "difficulty": "easy",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 6724,
+          "points": 15
+        },
+        {
+          "id": "h10",
+          "category": "history",
+          "difficulty": "hard",
+          "correct": false,
+          "timedOut": false,
+          "hint": false,
+          "ms": 7234,
+          "points": 0
+        },
+        {
+          "id": "s03",
+          "category": "science",
+          "difficulty": "medium",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 6316,
+          "points": 20
+        },
+        {
+          "id": "s02",
+          "category": "science",
+          "difficulty": "easy",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 2304,
+          "points": 15
+        },
+        {
+          "id": "s09",
+          "category": "science",
+          "difficulty": "easy",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 8306,
+          "points": 17
+        },
+        {
+          "id": "s06",
+          "category": "science",
+          "difficulty": "medium",
+          "correct": true,
+          "timedOut": false,
+          "hint": true,
+          "ms": 6200,
+          "points": 18
+        },
+        {
+          "id": "s10",
+          "category": "science",
+          "difficulty": "hard",
+          "correct": false,
+          "timedOut": false,
+          "hint": false,
+          "ms": 7487,
+          "points": 0
+        },
+        {
+          "id": "s05",
+          "category": "science",
+          "difficulty": "hard",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 8318,
+          "points": 25
+        },
+        {
+          "id": "s01",
+          "category": "science",
+          "difficulty": "easy",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 7567,
+          "points": 15
+        },
+        {
+          "id": "s04",
+          "category": "science",
+          "difficulty": "easy",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 4226,
+          "points": 17
+        },
+        {
+          "id": "s11",
+          "category": "science",
+          "difficulty": "medium",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 3943,
+          "points": 20
+        },
+        {
+          "id": "s08",
+          "category": "science",
+          "difficulty": "hard",
+          "correct": false,
+          "timedOut": false,
+          "hint": false,
+          "ms": 4007,
+          "points": 0
+        },
+        {
+          "id": "s07",
+          "category": "science",
+          "difficulty": "medium",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 4945,
+          "points": 20
+        },
+        {
+          "id": "g07",
+          "category": "geography",
+          "difficulty": "medium",
+          "correct": false,
+          "timedOut": false,
+          "hint": false,
+          "ms": 6715,
+          "points": 0
+        },
+        {
+          "id": "g09",
+          "category": "geography",
+          "difficulty": "easy",
+          "correct": false,
+          "timedOut": false,
+          "hint": false,
+          "ms": 5642,
+          "points": 0
+        },
+        {
+          "id": "g11",
+          "category": "geography",
+          "difficulty": "medium",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 5851,
+          "points": 20
+        },
+        {
+          "id": "g04",
+          "category": "geography",
+          "difficulty": "medium",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 5250,
+          "points": 20
+        },
+        {
+          "id": "g10",
+          "category": "geography",
+          "difficulty": "hard",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 10117,
+          "points": 24
+        },
+        {
+          "id": "g01",
+          "category": "geography",
+          "difficulty": "easy",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 6204,
+          "points": 15
+        },
+        {
+          "id": "g05",
+          "category": "geography",
+          "difficulty": "medium",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 5625,
+          "points": 25
+        },
+        {
+          "id": "g02",
+          "category": "geography",
+          "difficulty": "easy",
+          "correct": false,
+          "timedOut": false,
+          "hint": false,
+          "ms": 2897,
+          "points": 0
+        },
+        {
+          "id": "g03",
+          "category": "geography",
+          "difficulty": "easy",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 7595,
+          "points": 15
+        },
+        {
+          "id": "g06",
+          "category": "geography",
+          "difficulty": "hard",
+          "correct": true,
+          "timedOut": false,
+          "hint": true,
+          "ms": 5989,
+          "points": 23
+        },
+        {
+          "id": "g08",
+          "category": "geography",
+          "difficulty": "hard",
+          "correct": false,
+          "timedOut": false,
+          "hint": false,
+          "ms": 10020,
+          "points": 0
+        },
+        {
+          "id": "n10",
+          "category": "general",
+          "difficulty": "hard",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 4846,
+          "points": 25
+        },
+        {
+          "id": "n03",
+          "category": "general",
+          "difficulty": "medium",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 3528,
+          "points": 20
+        },
+        {
+          "id": "n01",
+          "category": "general",
+          "difficulty": "easy",
+          "correct": true,
+          "timedOut": false,
+          "hint": true,
+          "ms": 4516,
+          "points": 15
+        },
+        {
+          "id": "n04",
+          "category": "general",
+          "difficulty": "easy",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 5122,
+          "points": 15
+        },
+        {
+          "id": "n08",
+          "category": "general",
+          "difficulty": "easy",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 4836,
+          "points": 20
+        },
+        {
+          "id": "n07",
+          "category": "general",
+          "difficulty": "hard",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 7795,
+          "points": 25
+        },
+        {
+          "id": "n09",
+          "category": "general",
+          "difficulty": "medium",
+          "correct": false,
+          "timedOut": false,
+          "hint": false,
+          "ms": 4871,
+          "points": 0
+        },
+        {
+          "id": "n06",
+          "category": "general",
+          "difficulty": "hard",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 3980,
+          "points": 25
+        },
+        {
+          "id": "n05",
+          "category": "general",
+          "difficulty": "easy",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 7425,
+          "points": 15
+        },
+        {
+          "id": "n11",
+          "category": "general",
+          "difficulty": "medium",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 2112,
+          "points": 22
+        },
+        {
+          "id": "n02",
+          "category": "general",
+          "difficulty": "medium",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 7831,
+          "points": 20
+        }
+      ]
+    },
+    {
+      "id": "1795871554381",
+      "mode": "speed",
+      "category": null,
+      "score": 317,
+      "correct": 17,
+      "total": 20,
+      "maxCombo": 9,
+      "categoryScores": {
+        "science": 5,
+        "geography": 5,
+        "general": 2,
+        "history": 5
+      },
+      "elapsedSec": 161,
+      "playedAt": "2026-11-28T22:12:34+09:00",
+      "answers": [
+        {
+          "id": "s04",
+          "category": "science",
+          "difficulty": "easy",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 7309,
+          "points": 15
+        },
+        {
+          "id": "g02",
+          "category": "geography",
+          "difficulty": "easy",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 3226,
+          "points": 15
+        },
+        {
+          "id": "n04",
+          "category": "general",
+          "difficulty": "easy",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 6879,
+          "points": 17
+        },
+        {
+          "id": "h09",
+          "category": "history",
+          "difficulty": "easy",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 2489,
+          "points": 15
+        },
+        {
+          "id": "n01",
+          "category": "general",
+          "difficulty": "easy",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 5305,
+          "points": 20
+        },
+        {
+          "id": "g06",
+          "category": "geography",
+          "difficulty": "hard",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 6381,
+          "points": 25
+        },
+        {
+          "id": "s11",
+          "category": "science",
+          "difficulty": "medium",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 7104,
+          "points": 20
+        },
+        {
+          "id": "h06",
+          "category": "history",
+          "difficulty": "easy",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 7507,
+          "points": 15
+        },
+        {
+          "id": "s08",
+          "category": "science",
+          "difficulty": "hard",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 5937,
+          "points": 25
+        },
+        {
+          "id": "s05",
+          "category": "science",
+          "difficulty": "hard",
+          "correct": false,
+          "timedOut": false,
+          "hint": false,
+          "ms": 4842,
+          "points": 0
+        },
+        {
+          "id": "g10",
+          "category": "geography",
+          "difficulty": "hard",
+          "correct": false,
+          "timedOut": false,
+          "hint": false,
+          "ms": 10047,
+          "points": 0
+        },
+        {
+          "id": "h05",
+          "category": "history",
+          "difficulty": "medium",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 6381,
+          "points": 20
+        },
+        {
+          "id": "g03",
+          "category": "geography",
+          "difficulty": "easy",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 3997,
+          "points": 15
+        },
+        {
+          "id": "s07",
+          "category": "science",
+          "difficulty": "medium",
+          "correct": true,
+          "timedOut": false,
+          "hint": true,
+          "ms": 2834,
+          "points": 20
+        },
+        {
+          "id": "g09",
+          "category": "geography",
+          "difficulty": "easy",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 4364,
+          "points": 15
+        },
+        {
+          "id": "h10",
+          "category": "history",
+          "difficulty": "hard",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 5509,
+          "points": 30
+        },
+        {
+          "id": "g01",
+          "category": "geography",
+          "difficulty": "easy",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 6966,
+          "points": 15
+        },
+        {
+          "id": "n07",
+          "category": "general",
+          "difficulty": "hard",
+          "correct": false,
+          "timedOut": false,
+          "hint": false,
+          "ms": 4021,
+          "points": 0
+        },
+        {
+          "id": "h08",
+          "category": "history",
+          "difficulty": "medium",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 4824,
+          "points": 20
+        },
+        {
+          "id": "s09",
+          "category": "science",
+          "difficulty": "easy",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 5374,
+          "points": 15
+        }
+      ]
+    },
+    {
+      "id": "1796045933651",
+      "mode": "category",
+      "category": "general",
+      "score": 157,
+      "correct": 8,
+      "total": 11,
+      "maxCombo": 5,
+      "categoryScores": {
+        "general": 8
+      },
+      "elapsedSec": 92,
+      "playedAt": "2026-11-30T22:38:53+09:00",
+      "answers": [
+        {
+          "id": "n05",
+          "category": "general",
+          "difficulty": "easy",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 3804,
+          "points": 15
+        },
+        {
+          "id": "n07",
+          "category": "general",
+          "difficulty": "hard",
+          "correct": false,
+          "timedOut": false,
+          "hint": false,
+          "ms": 9556,
+          "points": 0
+        },
+        {
+          "id": "n04",
+          "category": "general",
+          "difficulty": "easy",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 6545,
+          "points": 15
+        },
+        {
+          "id": "n06",
+          "category": "general",
+          "difficulty": "hard",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 6127,
+          "points": 25
+        },
+        {
+          "id": "n11",
+          "category": "general",
+          "difficulty": "medium",
+          "correct": false,
+          "timedOut": false,
+          "hint": false,
+          "ms": 6278,
+          "points": 0
+        },
+        {
+          "id": "n09",
+          "category": "general",
+          "difficulty": "medium",
+          "correct": false,
+          "timedOut": false,
+          "hint": false,
+          "ms": 6234,
+          "points": 0
+        },
+        {
+          "id": "n10",
+          "category": "general",
+          "difficulty": "hard",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 4776,
+          "points": 25
+        },
+        {
+          "id": "n01",
+          "category": "general",
+          "difficulty": "easy",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 3125,
+          "points": 15
+        },
+        {
+          "id": "n03",
+          "category": "general",
+          "difficulty": "medium",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 6240,
+          "points": 22
+        },
+        {
+          "id": "n02",
+          "category": "general",
+          "difficulty": "medium",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 5192,
+          "points": 20
+        },
+        {
+          "id": "n08",
+          "category": "general",
+          "difficulty": "easy",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 6651,
+          "points": 20
+        }
+      ]
+    },
+    {
+      "id": "1796478083353",
+      "mode": "category",
+      "category": "geography",
+      "score": 147,
+      "correct": 8,
+      "total": 11,
+      "maxCombo": 3,
+      "categoryScores": {
+        "geography": 8
+      },
+      "elapsedSec": 85,
+      "playedAt": "2026-12-05T22:41:23+09:00",
+      "answers": [
+        {
+          "id": "g01",
+          "category": "geography",
+          "difficulty": "easy",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 3759,
+          "points": 15
+        },
+        {
+          "id": "g05",
+          "category": "geography",
+          "difficulty": "medium",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 5479,
+          "points": 20
+        },
+        {
+          "id": "g06",
+          "category": "geography",
+          "difficulty": "hard",
+          "correct": false,
+          "timedOut": false,
+          "hint": false,
+          "ms": 4349,
+          "points": 0
+        },
+        {
+          "id": "g09",
+          "category": "geography",
+          "difficulty": "easy",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 8387,
+          "points": 15
+        },
+        {
+          "id": "g03",
+          "category": "geography",
+          "difficulty": "easy",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 3825,
+          "points": 15
+        },
+        {
+          "id": "g07",
+          "category": "geography",
+          "difficulty": "medium",
+          "correct": false,
+          "timedOut": false,
+          "hint": false,
+          "ms": 2386,
+          "points": 0
+        },
+        {
+          "id": "g04",
+          "category": "geography",
+          "difficulty": "medium",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 4771,
+          "points": 20
+        },
+        {
+          "id": "g10",
+          "category": "geography",
+          "difficulty": "hard",
+          "correct": false,
+          "timedOut": false,
+          "hint": false,
+          "ms": 8363,
+          "points": 0
+        },
+        {
+          "id": "g08",
+          "category": "geography",
+          "difficulty": "hard",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 5639,
+          "points": 25
+        },
+        {
+          "id": "g11",
+          "category": "geography",
+          "difficulty": "medium",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 4422,
+          "points": 20
+        },
+        {
+          "id": "g02",
+          "category": "geography",
+          "difficulty": "easy",
+          "correct": true,
+          "timedOut": false,
+          "hint": false,
+          "ms": 5981,
+          "points": 17
+        }
+      ]
+    }
+  ]
+}
