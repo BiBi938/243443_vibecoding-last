@@ -2,10 +2,12 @@
 
 1단계: 냉장고 사진을 올리면 이미지 인식 모델이 재료를 찾아 준다.
 2단계: 인식한 재료(고치거나 더한 것)로 텍스트 생성 모델이 레시피를 추천한다.
+3단계: 로그인(데모 계정)하고, 마음에 드는 레시피를 저장해 대시보드·나의 레시피에서 본다.
 """
 import streamlit as st
 
 from fridge_ai import CATEGORIES, CUISINES, DIFFICULTY_LEVELS, generate_recipes, recognize_ingredients
+import storage
 from openrouter_client import ApiError, ConfigError
 
 MAX_UPLOAD_MB = 10
@@ -14,6 +16,7 @@ st.set_page_config(page_title="냉장고를 부탁해", page_icon="🧊", layout
 
 
 def init_state():
+    st.session_state.setdefault("user", None)          # 로그인한 사용자 {username, nickname}
     st.session_state.setdefault("ingredients", [])     # [{name, quantity, category}]
     st.session_state.setdefault("recognition", None)   # 마지막 인식 정보 {model, seconds, raw, file}
     st.session_state.setdefault("extra_ingredients", [])  # 레시피 화면에서 직접 추가한 재료 이름
@@ -115,7 +118,7 @@ def add_extra_ingredients():
     st.session_state["extra_input"] = ""
 
 
-def render_recipe(recipe, index):
+def render_recipe(recipe, index, saveable=False):
     meta = [f"⏱ {recipe['time_min']}분" if recipe["time_min"] else None, f"난이도 {recipe['difficulty']}",
             f"🔥 약 {recipe['calories_kcal']}kcal(1인분)" if recipe["calories_kcal"] else None, recipe["cuisine"]]
     with st.expander(f"{index}. {recipe['name']}", expanded=index == 1):
@@ -128,6 +131,18 @@ def render_recipe(recipe, index):
             st.markdown(f"**더 필요한 재료**: {', '.join(recipe['missing'])}")
         st.markdown("**조리 순서**")
         st.markdown("\n".join(f"{n}. {step}" for n, step in enumerate(recipe["steps"], start=1)))
+        if saveable:
+            user = st.session_state["user"]
+            saved_names = {r["name"] for r in storage.list_recipes(user["username"])}
+            if recipe["name"] in saved_names:
+                st.button("✅ 저장됨", key=f"saved_{index}", disabled=True)
+            elif st.button("💾 저장", key=f"save_{index}"):
+                ingredients = st.session_state["generation"]["ingredients"]
+                if storage.save_recipe(user["username"], recipe, ingredients):
+                    st.toast(f"'{recipe['name']}'을(를) 나의 레시피에 저장했어요!")
+                else:
+                    st.toast("이미 같은 이름의 레시피가 저장되어 있어요.")
+                st.rerun()
 
 
 def page_recipes():
@@ -182,20 +197,145 @@ def page_recipes():
         st.subheader(f"추천 레시피 {len(st.session_state['recipes'])}개")
         st.caption(f"재료: {', '.join(info['ingredients'])} · 모델 {info['model']} · {info['seconds']}초")
         for n, recipe in enumerate(st.session_state["recipes"], start=1):
-            render_recipe(recipe, n)
+            render_recipe(recipe, n, saveable=True)
 
 
-PAGES = {"📷 재료 인식": page_recognize, "🍳 레시피 생성": page_recipes}
+# ----- 3단계: 로그인, 대시보드, 나의 레시피 -----
+
+def login(user):
+    st.session_state["user"] = user
+    st.session_state["page"] = "🏠 대시보드"
+
+
+def page_login():
+    st.write("냉장고 사진으로 재료를 찾고, AI가 추천한 레시피를 모아 보세요.")
+    st.info(f"로컬 프로토타입이에요. 테스트 계정: **{storage.DEMO_USERNAME} / {storage.DEMO_PASSWORD}** "
+            "(데이터는 이 컴퓨터의 data 폴더에만 저장돼요)")
+    if st.button("데모 계정으로 체험하기", type="primary"):
+        login(storage.authenticate(storage.DEMO_USERNAME, storage.DEMO_PASSWORD))
+        st.rerun()
+
+    tab_login, tab_signup = st.tabs(["로그인", "회원가입"])
+    with tab_login:
+        with st.form("login_form"):
+            username = st.text_input("아이디")
+            password = st.text_input("비밀번호", type="password")
+            if st.form_submit_button("로그인"):
+                try:
+                    login(storage.authenticate(username, password))
+                    st.rerun()
+                except storage.AuthError as error:
+                    st.error(str(error))
+    with tab_signup:
+        with st.form("signup_form"):
+            username = st.text_input("아이디 (영문·숫자 3~20자)")
+            nickname = st.text_input("닉네임")
+            password = st.text_input(f"비밀번호 ({storage.MIN_PASSWORD}자 이상)", type="password")
+            confirm = st.text_input("비밀번호 확인", type="password")
+            if st.form_submit_button("가입하고 시작하기"):
+                try:
+                    login(storage.create_user(username, password, nickname, password_confirm=confirm))
+                    st.rerun()
+                except storage.AuthError as error:
+                    st.error(str(error))
+
+
+def page_dashboard():
+    user = st.session_state["user"]
+    st.header(f"🏠 {user['nickname']} 님의 주방")
+    stats = storage.dashboard_stats(user["username"])
+    c1, c2, c3 = st.columns(3)
+    c1.metric("저장한 레시피", f"{stats['saved']}개")
+    c2.metric("요리한 횟수", f"{stats['cooked']}번")
+    c3.metric("인식한 재료(이번 접속)", f"{len(st.session_state['ingredients'])}가지")
+    if stats["saved"] == 0:
+        st.info("아직 저장한 레시피가 없어요. [재료 인식] → [레시피 생성]에서 마음에 드는 레시피를 저장해 보세요.")
+        return
+    left, right = st.columns(2)
+    with left:
+        st.subheader("자주 쓴 재료 TOP 5")
+        # 막대 그래프는 이름순으로 정렬돼서 순위가 안 보이므로 번호 목록으로 보여 준다.
+        st.markdown("\n".join(f"{n}. **{name}** · 레시피 {count}개" for n, (name, count) in enumerate(stats["top_ingredients"], start=1)))
+    with right:
+        st.subheader("요리 종류")
+        st.bar_chart(stats["cuisines"], horizontal=True)
+    st.subheader("최근 저장한 레시피")
+    for r in stats["recent"]:
+        st.write(f"• **{r['name']}** · {r['saved_at'][:10]} · 요리 {r.get('cooked_count', 0)}번")
+
+
+def page_my_recipes():
+    user = st.session_state["user"]
+    st.header("📒 나의 레시피")
+    query = st.text_input("요리명 검색", placeholder="예: 볶음")
+    items = storage.list_recipes(user["username"], query)
+    if not items:
+        st.info("검색 결과가 없어요." if query else "저장한 레시피가 없어요.")
+        return
+    st.caption(f"{len(items)}개 · 최신순")
+    for r in items:
+        with st.expander(f"{r['name']} · 요리 {r.get('cooked_count', 0)}번"):
+            meta = [f"⏱ {r['time_min']}분" if r.get("time_min") else None, f"난이도 {r.get('difficulty', '-')}", r.get("cuisine"),
+                    f"저장 {r['saved_at'][:10]}"]
+            st.caption(" · ".join(m for m in meta if m))
+            if r.get("summary"):
+                st.write(r["summary"])
+            st.markdown(f"**재료**: {', '.join(r.get('ingredients', [])) or '-'}")
+            if r.get("missing"):
+                st.markdown(f"**더 필요한 재료**: {', '.join(r['missing'])}")
+            st.markdown("**조리 순서**")
+            st.markdown("\n".join(f"{n}. {step}" for n, step in enumerate(r.get("steps", []), start=1)))
+            st.caption(f"만들 때 고른 재료: {', '.join(r.get('source_ingredients', []))}")
+            c1, c2 = st.columns(2)
+            if c1.button("🍽 요리했어요", key=f"cook_{r['id']}"):
+                count = storage.mark_cooked(user["username"], r["id"])
+                st.toast(f"요리 횟수 {count}번!")
+                st.rerun()
+            confirm_key = f"confirm_delete_{r['id']}"
+            if st.session_state.get(confirm_key):
+                c2.warning("정말 삭제할까요?")
+                if c2.button("삭제", key=f"del_yes_{r['id']}", type="primary"):
+                    storage.delete_recipe(user["username"], r["id"])
+                    st.session_state.pop(confirm_key, None)
+                    st.rerun()
+                if c2.button("취소", key=f"del_no_{r['id']}"):
+                    st.session_state.pop(confirm_key, None)
+                    st.rerun()
+            elif c2.button("🗑 삭제", key=f"del_{r['id']}"):
+                st.session_state[confirm_key] = True
+                st.rerun()
+
+
+def logout():
+    # 다음 사람이 앞 사람의 인식 결과·레시피를 보지 않도록 세션을 비운다.
+    for key in list(st.session_state.keys()):
+        del st.session_state[key]
+
+
+PAGES = {
+    "🏠 대시보드": page_dashboard,
+    "📷 재료 인식": page_recognize,
+    "🍳 레시피 생성": page_recipes,
+    "📒 나의 레시피": page_my_recipes,
+}
 
 
 def main():
     init_state()
+    storage.ensure_demo_user()
     st.title("🧊 냉장고를 부탁해")
+    user = st.session_state["user"]
+    if user is None:
+        page_login()
+        return
     with st.sidebar:
-        st.header("메뉴")
-        page = st.radio("메뉴", list(PAGES), label_visibility="collapsed")
+        st.markdown(f"**{user['nickname']}** 님 ({user['username']})")
+        page = st.radio("메뉴", list(PAGES), key="page", label_visibility="collapsed")
         if st.session_state["ingredients"]:
             st.caption(f"인식한 재료 {len(st.session_state['ingredients'])}가지")
+        if st.button("로그아웃"):
+            logout()
+            st.rerun()
     PAGES[page]()
 
 

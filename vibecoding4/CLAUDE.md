@@ -32,7 +32,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 | `api_test_image.png` | 이미지 테스트용 그림 (빨간 원, 파란 사각형) |
 | `app.py` | Streamlit 화면 (`streamlit run app.py`) |
 | `fridge_ai.py` | AI 기능: 사진 줄이기, 재료 인식, 응답에서 JSON 꺼내기 |
+| `storage.py` | 3단계 로컬 저장소: 사용자(PBKDF2 해시)·레시피를 `data/*.json`에 저장, 대시보드 통계 |
 | `tests/` | API 없이 도는 단위 테스트 (`python -m unittest discover tests`) |
+| `data/` | 3단계 사용자·레시피 데이터. git에 올리지 않음. 지우면 초기화(데모 계정은 다시 생김) |
 | `입력예제/` | 교재 예제 사진(`냉장고.jpg`). 교재 저장소 것이라 git에 올리지 않음 |
 
 ## 실행 (Windows, 이 폴더에서)
