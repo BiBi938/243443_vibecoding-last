@@ -49,5 +49,39 @@ class PrepareImageTest(unittest.TestCase):
             self.assertEqual(max(img.size), fridge_ai.MAX_SIDE_PX)
 
 
+class RecipeTest(unittest.TestCase):
+    def test_normalize_fills_defaults(self):
+        raw = [{"name": "달걀말이", "time_min": "15분", "difficulty": "아주 쉬움", "cuisine": "한식",
+                "ingredients": "달걀 3개\n당근 약간", "steps": ["1. 달걀을 푼다", "2) 부친다"]},
+               {"name": "빈 레시피", "steps": []},
+               {"steps": ["이름 없음"]}]
+        result = fridge_ai.normalize_recipes(raw)
+        self.assertEqual(len(result), 1)
+        r = result[0]
+        self.assertEqual(r["time_min"], 15)
+        self.assertEqual(r["difficulty"], "보통")  # 목록에 없는 값
+        self.assertEqual(r["ingredients"], ["달걀 3개", "당근 약간"])
+        self.assertEqual(r["steps"], ["달걀을 푼다", "부친다"])
+        self.assertEqual(r["missing"], [])
+        self.assertIsNone(r["calories_kcal"])
+
+    def test_wrapped_object(self):
+        raw = {"recipes": [{"name": "당근볶음", "steps": ["썬다", "볶는다"]}]}
+        self.assertEqual(fridge_ai.normalize_recipes(raw)[0]["cuisine"], "기타")
+
+    def test_retry_on_broken_format(self):
+        from unittest import mock
+        replies = iter([("죄송해요, 형식을 못 맞췄어요", {}),
+                        ('[{"name": "오렌지 샐러드", "steps": ["자른다", "섞는다"]}]', {})])
+        with mock.patch.object(fridge_ai, "chat", lambda *a, **k: next(replies)), \
+             mock.patch.object(fridge_ai, "get_model", lambda name: "fake"):
+            result = fridge_ai.generate_recipes(["오렌지", {"name": "사과"}])
+        self.assertEqual([r["name"] for r in result["recipes"]], ["오렌지 샐러드"])
+
+    def test_empty_ingredients(self):
+        with self.assertRaises(ValueError):
+            fridge_ai.generate_recipes([" ", ""])
+
+
 if __name__ == "__main__":
     unittest.main()
