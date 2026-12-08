@@ -15,6 +15,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - The git root is the parent directory (`../`). Sibling folders (`vibecoding1/`, `vibecoding2/`, `vibecoding3/`) are independent exercises; don't read or change them unless asked.
 - Commit messages are short one-line Korean summaries.
 
+## 화면 디자인 규칙
+
+- 디자인 시안: 캔버스 'A. 2단 작업대 · 핑크 체크'. 상단 로고·가로 메뉴, 재료·레시피 화면은 왼쪽(사진·재료) / 오른쪽(조건·레시피) 2단.
+- 색은 `theme.py` 상수와 `.streamlit/config.toml`을 함께 바꾼다. 주황 버튼 위 글씨는 어둡게(흰 글씨는 대비 부족).
+- 체크무늬는 화면 전체에 깔지 않는다. 몇 군데에만 쓰고 `fade-blob`/`fade-down`으로 가장자리를 흐리게 한다.
+- 카드처럼 흰 바탕이 필요한 컨테이너는 `st.container(border=True, key="card_...")`로 만든다(CSS가 key로 찾음).
+- 다른 회사 캐릭터 그림을 코드나 저장소에 넣지 않는다. 캐릭터는 사용자가 `assets/character.png`로 직접 넣는다.
+
 ## API 키 규칙 (항상 지킴)
 
 - 키는 `.env`의 `OPENROUTER_API_KEY`에만 둔다. 코드, 로그, 커밋, 문서에 키 값을 쓰지 않는다. 화면에 보여 줄 때는 `openrouter_client.mask()`로 가린다.
@@ -32,6 +40,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 | `api_test_image.png` | 이미지 테스트용 그림 (빨간 원, 파란 사각형) |
 | `app.py` | Streamlit 화면 (`streamlit run app.py`) |
 | `fridge_ai.py` | AI 기능: 사진 줄이기, 재료 인식, 응답에서 JSON 꺼내기 |
+| `theme.py` | 화면 테마(시안 A): CSS, 3겹 외곽선 로고 SVG, 핑크·주황 체크, 하트, 캐릭터 자리 |
+| `.streamlit/config.toml` | Streamlit 기본 색(핑크·하양), 업로드 10MB 제한 |
+| `assets/character.png` | 오른쪽 아래 캐릭터 그림. 사용자가 직접 넣음, git에 올리지 않음. 없으면 안 보임 |
 | `storage.py` | 3단계 로컬 저장소: 사용자(PBKDF2 해시)·레시피를 `data/*.json`에 저장, 대시보드 통계 |
 | `tests/` | API 없이 도는 단위 테스트 (`python -m unittest discover tests`) |
 | `data/` | 3단계 사용자·레시피 데이터. git에 올리지 않음. 지우면 초기화(데모 계정은 다시 생김) |

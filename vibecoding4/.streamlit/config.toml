@@ -1,0 +1,13 @@
+# 핑크·하양·주황 테마 (theme.py의 색과 맞춤)
+[theme]
+base = "light"
+primaryColor = "#D6336C"
+backgroundColor = "#FFF8FA"
+secondaryBackgroundColor = "#FDE7EF"
+textColor = "#3A2A30"
+
+[browser]
+gatherUsageStats = false
+
+[server]
+maxUploadSize = 10

@@ -3,16 +3,20 @@
 1단계: 냉장고 사진을 올리면 이미지 인식 모델이 재료를 찾아 준다.
 2단계: 인식한 재료(고치거나 더한 것)로 텍스트 생성 모델이 레시피를 추천한다.
 3단계: 로그인(데모 계정)하고, 마음에 드는 레시피를 저장해 대시보드·나의 레시피에서 본다.
+화면: 디자인 시안 A(2단 작업대 · 핑크 체크). 색·장식은 theme.py.
 """
+from html import escape
+
 import streamlit as st
 
 from fridge_ai import CATEGORIES, CUISINES, DIFFICULTY_LEVELS, generate_recipes, recognize_ingredients
 import storage
+import theme
 from openrouter_client import ApiError, ConfigError
 
 MAX_UPLOAD_MB = 10
 
-st.set_page_config(page_title="냉장고를 부탁해", page_icon="🧊", layout="centered")
+st.set_page_config(page_title="냉장고를 부탁해", page_icon="🧊", layout="wide", initial_sidebar_state="collapsed")
 
 
 def init_state():
@@ -46,20 +50,17 @@ def show_error(error):
 
 
 def render_ingredients(items):
-    st.subheader(f"찾은 재료 {len(items)}가지")
-    for category in CATEGORIES:
-        group = [i for i in items if i["category"] == category]
-        if not group:
-            continue
-        st.markdown(f"**{category}**")
-        st.write(" · ".join(f"{i['name']}" + (f" ({i['quantity']})" if i["quantity"] else "") for i in group))
+    theme.section_title(f"찾은 재료 {len(items)}가지", with_heart=True)
+    ordered = sorted(items, key=lambda i: CATEGORIES.index(i["category"]) if i["category"] in CATEGORIES else len(CATEGORIES))
+    theme.chips(ordered)
+    st.caption("칩 색은 분류: 핑크 채소 · 주황 과일 · 살구 달걀/육류/해산물/유제품 · 흰색 그 밖")
 
 
-def page_recognize():
-    st.header("📷 재료 인식")
-    st.write("냉장고 안을 찍은 사진을 올리면 AI가 들어 있는 식재료를 찾아 줘요.")
+def recognize_panel():
+    theme.section_title("1. 냉장고 사진")
+    st.caption("냉장고 안을 찍은 사진을 올리면 AI가 들어 있는 식재료를 찾아 줘요.")
 
-    file = st.file_uploader("냉장고 사진", type=["jpg", "jpeg", "png", "webp"])
+    file = st.file_uploader("냉장고 사진", type=["jpg", "jpeg", "png", "webp"], label_visibility="collapsed")
     if file is None:
         if st.session_state["ingredients"]:
             render_ingredients(st.session_state["ingredients"])
@@ -71,7 +72,7 @@ def page_recognize():
 
     st.image(file, caption=file.name, width="stretch")
 
-    if st.button("재료 인식 시작", type="primary"):
+    if st.button("재료 인식 시작", type="primary", width="stretch"):
         status = st.empty()
 
         def on_retry(attempt, wait, error):
@@ -119,24 +120,29 @@ def add_extra_ingredients():
 
 
 def render_recipe(recipe, index, saveable=False):
-    meta = [f"⏱ {recipe['time_min']}분" if recipe["time_min"] else None, f"난이도 {recipe['difficulty']}",
-            f"🔥 약 {recipe['calories_kcal']}kcal(1인분)" if recipe["calories_kcal"] else None, recipe["cuisine"]]
-    with st.expander(f"{index}. {recipe['name']}", expanded=index == 1):
+    meta = [f"{recipe['time_min']}분" if recipe["time_min"] else None, recipe["difficulty"],
+            f"약 {recipe['calories_kcal']}kcal(1인분)" if recipe["calories_kcal"] else None, recipe["cuisine"]]
+    with st.container(border=True, key=f"card_recipe_{index}"):
+        title_col, button_col = st.columns([5, 1.3], vertical_alignment="center")
+        title_col.markdown(f"### {recipe['name']}")
         st.caption(" · ".join(m for m in meta if m))
         if recipe["summary"]:
             st.write(recipe["summary"])
-        st.markdown("**재료**")
-        st.write(", ".join(recipe["ingredients"]) or "-")
-        if recipe["missing"]:
-            st.markdown(f"**더 필요한 재료**: {', '.join(recipe['missing'])}")
-        st.markdown("**조리 순서**")
-        st.markdown("\n".join(f"{n}. {step}" for n, step in enumerate(recipe["steps"], start=1)))
+        left, right = st.columns(2, gap="large")
+        with left:
+            st.markdown("**재료**")
+            st.write(", ".join(recipe["ingredients"]) or "-")
+            if recipe["missing"]:
+                st.markdown(f":orange[더 필요한 재료: {', '.join(recipe['missing'])}]")
+        with right:
+            st.markdown("**조리 순서**")
+            st.markdown("\n".join(f"{n}. {step}" for n, step in enumerate(recipe["steps"], start=1)))
         if saveable:
             user = st.session_state["user"]
             saved_names = {r["name"] for r in storage.list_recipes(user["username"])}
             if recipe["name"] in saved_names:
-                st.button("✅ 저장됨", key=f"saved_{index}", disabled=True)
-            elif st.button("💾 저장", key=f"save_{index}"):
+                button_col.button("저장됨", key=f"saved_{index}", disabled=True, width="stretch")
+            elif button_col.button("저장", key=f"save_{index}", width="stretch"):
                 ingredients = st.session_state["generation"]["ingredients"]
                 if storage.save_recipe(user["username"], recipe, ingredients):
                     st.toast(f"'{recipe['name']}'을(를) 나의 레시피에 저장했어요!")
@@ -145,11 +151,12 @@ def render_recipe(recipe, index, saveable=False):
                 st.rerun()
 
 
-def page_recipes():
-    st.header("🍳 레시피 생성")
+def recipe_conditions():
+    """레시피 조건 카드. 고른 재료와 조건, 생성 버튼을 눌렀는지를 돌려준다."""
     options = ingredient_options()
+    theme.section_title("2. 레시피 조건")
     if not options:
-        st.info("먼저 [재료 인식]에서 냉장고 사진을 인식하거나, 아래에 재료를 직접 적어 주세요.")
+        st.caption("왼쪽에서 냉장고 사진을 인식하거나, 아래에 재료를 직접 적어 주세요.")
     chosen = st.session_state["chosen_ingredients"]
     chosen = options if chosen is None else [n for n in chosen if n in options]
     if "ingredient_picker" not in st.session_state or st.session_state["ingredient_picker"] != chosen:
@@ -161,14 +168,24 @@ def page_recipes():
     st.multiselect("쓸 재료 (빼고 싶은 재료는 ×)", options, key="ingredient_picker", on_change=remember_choice)
     st.text_input("재료 직접 추가 (쉼표로 여러 개)", key="extra_input", placeholder="예: 두부, 김치", on_change=add_extra_ingredients)
 
-    col1, col2 = st.columns(2)
-    cuisine = col1.selectbox("요리 종류", CUISINES)
-    difficulty = col2.selectbox("난이도", DIFFICULTY_LEVELS)
-    max_minutes = col1.slider("최대 조리 시간(분)", 15, 120, 30, step=5)
-    servings = col2.number_input("인분", 1, 6, 2)
-
+    c1, c2, c3, c4 = st.columns(4)
+    conditions = {
+        "cuisine": c1.selectbox("요리 종류", CUISINES),
+        "difficulty": c2.selectbox("난이도", DIFFICULTY_LEVELS),
+        "max_minutes": c3.selectbox("시간", [15, 30, 45, 60, 90, 120], index=1, format_func=lambda m: f"{m}분 이내"),
+        "servings": c4.selectbox("인분", [1, 2, 3, 4, 5, 6], index=1, format_func=lambda n: f"{n}인분"),
+    }
     selected = st.session_state["ingredient_picker"]
-    if st.button("레시피 생성", type="primary", disabled=not selected):
+    clicked = st.button("레시피 생성", key="btn_generate", disabled=not selected, width="stretch")
+    if not selected:
+        st.caption("재료를 하나 이상 골라야 레시피를 만들 수 있어요.")
+    return selected, conditions, clicked
+
+
+def recipe_panel():
+    with st.container(border=True, key="card_conditions"):
+        selected, conditions, clicked = recipe_conditions()
+    if clicked:
         status = st.empty()
 
         def on_retry(attempt, wait, error):
@@ -176,7 +193,8 @@ def page_recipes():
 
         try:
             with st.spinner("AI 요리사가 레시피를 고민하는 중이에요... (30초~1분 걸릴 수 있어요)"):
-                result = generate_recipes(selected, cuisine, difficulty, int(max_minutes), int(servings), on_retry=on_retry)
+                result = generate_recipes(selected, conditions["cuisine"], conditions["difficulty"],
+                                          int(conditions["max_minutes"]), int(conditions["servings"]), on_retry=on_retry)
         except Exception as error:
             status.empty()
             show_error(error)
@@ -184,8 +202,6 @@ def page_recipes():
         status.empty()
         st.session_state["recipes"] = result["recipes"]
         st.session_state["generation"] = {**result, "ingredients": list(selected)}
-    if not selected:
-        st.caption("재료를 하나 이상 골라야 레시피를 만들 수 있어요.")
 
     info = st.session_state["generation"]
     if info:
@@ -194,24 +210,41 @@ def page_recipes():
             with st.expander("AI 원문 응답"):
                 st.text(info["raw"])
             return
-        st.subheader(f"추천 레시피 {len(st.session_state['recipes'])}개")
+        theme.section_title(f"추천 레시피 {len(st.session_state['recipes'])}개", with_heart=True)
         st.caption(f"재료: {', '.join(info['ingredients'])} · 모델 {info['model']} · {info['seconds']}초")
         for n, recipe in enumerate(st.session_state["recipes"], start=1):
             render_recipe(recipe, n, saveable=True)
+
+
+def page_workbench():
+    """재료 · 레시피: 왼쪽 사진·재료, 오른쪽 조건·레시피 (시안 A)"""
+    left, right = st.columns([5, 7], gap="large")
+    with left:
+        with st.container(border=True, key="card_photo"):
+            recognize_panel()
+    with right:
+        recipe_panel()
 
 
 # ----- 3단계: 로그인, 대시보드, 나의 레시피 -----
 
 def login(user):
     st.session_state["user"] = user
-    st.session_state["page"] = "🏠 대시보드"
+    st.session_state["page"] = "재료 · 레시피"
 
 
 def page_login():
+    _, center, _ = st.columns([1, 1.4, 1])
+    with center:
+        login_card()
+
+
+def login_card():
+    theme.header_logo(width=380, center=True)
     st.write("냉장고 사진으로 재료를 찾고, AI가 추천한 레시피를 모아 보세요.")
     st.info(f"로컬 프로토타입이에요. 테스트 계정: **{storage.DEMO_USERNAME} / {storage.DEMO_PASSWORD}** "
             "(데이터는 이 컴퓨터의 data 폴더에만 저장돼요)")
-    if st.button("데모 계정으로 체험하기", type="primary"):
+    if st.button("데모 계정으로 체험하기", type="primary", width="stretch"):
         login(storage.authenticate(storage.DEMO_USERNAME, storage.DEMO_PASSWORD))
         st.rerun()
 
@@ -242,14 +275,14 @@ def page_login():
 
 def page_dashboard():
     user = st.session_state["user"]
-    st.header(f"🏠 {user['nickname']} 님의 주방")
+    theme.section_title(f"{user['nickname']} 님의 주방", with_heart=True)
     stats = storage.dashboard_stats(user["username"])
     c1, c2, c3 = st.columns(3)
     c1.metric("저장한 레시피", f"{stats['saved']}개")
     c2.metric("요리한 횟수", f"{stats['cooked']}번")
     c3.metric("인식한 재료(이번 접속)", f"{len(st.session_state['ingredients'])}가지")
     if stats["saved"] == 0:
-        st.info("아직 저장한 레시피가 없어요. [재료 인식] → [레시피 생성]에서 마음에 드는 레시피를 저장해 보세요.")
+        st.info("아직 저장한 레시피가 없어요. [재료 · 레시피]에서 사진을 인식하고 마음에 드는 레시피를 저장해 보세요.")
         return
     left, right = st.columns(2)
     with left:
@@ -266,7 +299,7 @@ def page_dashboard():
 
 def page_my_recipes():
     user = st.session_state["user"]
-    st.header("📒 나의 레시피")
+    theme.section_title("나의 레시피", with_heart=True)
     query = st.text_input("요리명 검색", placeholder="예: 볶음")
     items = storage.list_recipes(user["username"], query)
     if not items:
@@ -313,29 +346,40 @@ def logout():
 
 
 PAGES = {
-    "🏠 대시보드": page_dashboard,
-    "📷 재료 인식": page_recognize,
-    "🍳 레시피 생성": page_recipes,
-    "📒 나의 레시피": page_my_recipes,
+    "대시보드": page_dashboard,
+    "재료 · 레시피": page_workbench,
+    "나의 레시피": page_my_recipes,
 }
+
+
+def top_bar(user):
+    """시안 A의 머리글: 로고 · 가로 메뉴 · 사용자/로그아웃, 그 아래 핑크 체크 띠"""
+    logo_col, nav_col, user_col = st.columns([3, 5, 2.2], vertical_alignment="center")
+    with logo_col:
+        theme.header_logo(width=280)
+    with nav_col:
+        if st.session_state.get("page") not in PAGES:
+            st.session_state["page"] = "재료 · 레시피"
+        page = st.radio("메뉴", list(PAGES), key="page", horizontal=True, label_visibility="collapsed")
+    with user_col:
+        name_col, out_col = st.columns([1.4, 1], vertical_alignment="center")
+        name_col.markdown(f"<span style='color:{theme.MUTED};font-size:14px'>{escape(user['nickname'])} 님</span>", unsafe_allow_html=True)
+        if out_col.button("로그아웃"):
+            logout()
+            st.rerun()
+    theme.band()
+    return page
 
 
 def main():
     init_state()
     storage.ensure_demo_user()
-    st.title("🧊 냉장고를 부탁해")
+    theme.apply()
     user = st.session_state["user"]
     if user is None:
         page_login()
         return
-    with st.sidebar:
-        st.markdown(f"**{user['nickname']}** 님 ({user['username']})")
-        page = st.radio("메뉴", list(PAGES), key="page", label_visibility="collapsed")
-        if st.session_state["ingredients"]:
-            st.caption(f"인식한 재료 {len(st.session_state['ingredients'])}가지")
-        if st.button("로그아웃"):
-            logout()
-            st.rerun()
+    page = top_bar(user)
     PAGES[page]()
 
 
